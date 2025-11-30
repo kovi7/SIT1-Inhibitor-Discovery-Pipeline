@@ -1,0 +1,39 @@
+# This file was created Fri Nov 28 18:36:36 2025
+# Created by:
+#          :-) GROMACS - gmx cluster, 2023.3-Ubuntu_2023.3_1ubuntu3 (-:
+# 
+# Executable:   /usr/bin/gmx
+# Data prefix:  /usr
+# Working dir:  /home/kovi/home/IPZ/Q9NP91/gromacs
+# Command line:
+#   gmx cluster -s ../topology.pdb -f ../samples.xtc -method gromos -cutoff 0.15 -o rmsd-clust.xpm -g cluster.log -dist rmsd-dist.xvg -sz clust-size.xvg -clid clust-id.xvg -cl cluster_centers.pdb -clndx clusters.ndx
+# gmx cluster is part of G R O M A C S:
+#
+# S  C  A  M  O  R  G
+#
+@    title "Cluster Sizes"
+@    xaxis  label "Cluster #"
+@    yaxis  label "# Structures"
+@TYPE xy
+@g0 type bar
+       1      867
+       2       38
+       3       22
+       4       19
+       5        7
+       6        6
+       7        4
+       8        3
+       9        3
+      10        2
+      11        2
+      12        1
+      13        1
+      14        1
+      15        1
+      16        1
+      17        1
+      18        1
+      19        1
+      20        1
+      21        1

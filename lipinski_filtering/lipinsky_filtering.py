@@ -56,8 +56,6 @@ def prefilter_smiles(input_file='all_drugbank_smiles.csv', output_file='lipinski
     return filtered_smiles
 
 def main():
-    
-    # Step 2: Filter compounds
     filtered_compounds = prefilter_smiles()
     
     print(f"Final count: {len(filtered_compounds)} compounds")

@@ -1,0 +1,13 @@
+Where:
+Warsaw_Team_5/conformations
+
+from cmd:
+pymol -qc types.py -- [protein]
+for example
+pymol -qc types.py -- SLC6A20_V1
+
+from pymol gui:
+run types.py
+classify_clusters SLC6A20_V1
+
+effect: cluster_rmsd_states.csv with rmsd comparison

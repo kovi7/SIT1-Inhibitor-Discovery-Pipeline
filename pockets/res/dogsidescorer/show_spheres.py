@@ -7,6 +7,8 @@ colors = [c[0] for c in colors if c[0] != "green" and c[0] != "black"]
 objs = cmd.get_names("objects")[1:]
 
 for i, obj in enumerate(objs):
-    cmd.hide("everything", obj)
-    cmd.show("spheres", obj)
-    cmd.color(colors[i % len(colors)], obj)
+    if str(obj).endswith("_res"):
+        cmd.hide("everything", obj)
+        cmd.show("spheres", obj)
+        cmd.set("sphere_scale", 1.0, obj)
+        cmd.color(colors[i % len(colors)], obj)

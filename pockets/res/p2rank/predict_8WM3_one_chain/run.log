@@ -1,0 +1,58 @@
+[INFO] Console - predicting pockets for proteins from dataset [8WM3_one_chain.pdb]
+[INFO] PredictPocketsRoutine - outdir: /home/tzillmann/p2rank-2.5.1/distro/test_output/predict_8WM3_one_chain
+[INFO] Model - Loading model from directory (v3 format): /home/tzillmann/p2rank-2.5.1/distro/models/default
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Dataset - processing dataset [8WM3_one_chain.pdb] using 0 threads
+[INFO] Dataset - 
+------------------------------------------------------------------------------------------------------------------------
+processing [8WM3_one_chain.pdb] (1/1)
+------------------------------------------------------------------------------------------------------------------------
+
+[INFO] Console - processing [8WM3_one_chain.pdb] (1/1)
+[INFO] Protein - loading protein [/home/tzillmann/p2rank-2.5.1/distro/test_data/8WM3_one_chain.pdb]
+[INFO] PdbUtils - loading file [test_data/8WM3_one_chain.pdb]
+[INFO] Struct - all groups in chain A: 572
+[INFO] Struct - all groups in chain A: 572
+[INFO] Struct - 572 groups in chain A
+[INFO] Protein - structure atoms: 4492
+[INFO] Protein - protein   atoms: 4418
+[INFO] Protein - ignoring ligands
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Protein - SAS points: 8499
+[INFO] Protein - exposed protein atoms: 3243 of 4418
+[INFO] SLinkClusterer - clustering [311] elements
+[INFO] SLinkClusterer - clusters: [id:9( 1 ), id:23( 1 ), id:85( 1 ), id:86( 1 ), id:88( 2 ), id:89( 1 ), id:93( 1 ), id:99( 1 ), id:105( 1 ), id:107( 3 ), id:108( 2 ), id:114( 2 ), id:116( 4 ), id:127( 26 ), id:128( 2 ), id:156( 6 ), id:161( 6 ), id:167( 21 ), id:174( 7 ), id:175( 2 ), id:176( 5 ), id:177( 1 ), id:178( 1 ), id:183( 4 ), id:185( 1 ), id:186( 5 ), id:188( 1 ), id:189( 1 ), id:201( 3 ), id:205( 8 ), id:209( 13 ), id:210( 3 ), id:214( 8 ), id:217( 3 ), id:222( 20 ), id:225( 45 ), id:239( 2 ), id:250( 1 ), id:254( 20 ), id:257( 19 ), id:266( 30 ), id:270( 1 ), id:273( 8 ), id:283( 15 ), id:285( 1 ), id:305( 1 )]
+[INFO] SLinkClusterer - clusters together: 311 / 311
+[INFO] PocketPredictor - PREDICTING POCKETS.... ====================================
+[INFO] PocketPredictor - SAS POINTS: 8499
+[INFO] PocketPredictor - LIGANDABLE POINTS: 311
+[INFO] PocketPredictor - CLUSTERS: 46
+[INFO] PocketPredictor - FILTERED CLUSTERS: 23
+[INFO] PocketPredictor - pocket 1 -  surf_atoms:  76   points:  45   score:   18.5
+[INFO] PocketPredictor - pocket 2 -  surf_atoms:  45   points:  30   score:   10.5
+[INFO] PocketPredictor - pocket 3 -  surf_atoms:  39   points:  26   score:   10.1
+[INFO] PocketPredictor - pocket 4 -  surf_atoms:  23   points:  19   score:    9.2
+[INFO] PocketPredictor - pocket 5 -  surf_atoms:  31   points:  21   score:    8.1
+[INFO] PocketPredictor - pocket 6 -  surf_atoms:  27   points:  20   score:    7.6
+[INFO] PocketPredictor - pocket 7 -  surf_atoms:  39   points:  20   score:    6.6
+[INFO] PocketPredictor - pocket 8 -  surf_atoms:  15   points:  13   score:    4.3
+[INFO] PocketPredictor - pocket 9 -  surf_atoms:  30   points:  15   score:    4.1
+[INFO] PocketPredictor - pocket10 -  surf_atoms:  18   points:   8   score:    3.5
+[INFO] PocketPredictor - pocket11 -  surf_atoms:  18   points:   8   score:    3.0
+[INFO] PocketPredictor - pocket12 -  surf_atoms:  11   points:   6   score:    2.7
+[INFO] PocketPredictor - pocket13 -  surf_atoms:  15   points:   6   score:    2.7
+[INFO] PocketPredictor - pocket14 -  surf_atoms:  20   points:   7   score:    2.5
+[INFO] PocketPredictor - pocket15 -  surf_atoms:  15   points:   4   score:    2.4
+[INFO] PocketPredictor - pocket16 -  surf_atoms:  22   points:   8   score:    2.4
+[INFO] PocketPredictor - pocket17 -  surf_atoms:  14   points:   5   score:    1.9
+[INFO] PocketPredictor - pocket18 -  surf_atoms:  18   points:   3   score:    1.8
+[INFO] PocketPredictor - pocket19 -  surf_atoms:   7   points:   5   score:    1.7
+[INFO] PocketPredictor - pocket20 -  surf_atoms:  14   points:   3   score:    1.7
+[INFO] PocketPredictor - pocket21 -  surf_atoms:   7   points:   3   score:    1.4
+[INFO] PocketPredictor - pocket22 -  surf_atoms:   8   points:   4   score:    1.0
+[INFO] PocketPredictor - pocket23 -  surf_atoms:   7   points:   3   score:    0.7
+[INFO] PredictionVisualizer - copying [/home/tzillmann/p2rank-2.5.1/distro/test_data/8WM3_one_chain.pdb] to [/home/tzillmann/p2rank-2.5.1/distro/test_output/predict_8WM3_one_chain/visualizations/data/8WM3_one_chain.pdb]
+[INFO] Console - predicting pockets finished in 0 hours 0 minutes 2.345 seconds
+[INFO] Console - results saved to directory [/home/tzillmann/p2rank-2.5.1/distro/test_output/predict_8WM3_one_chain]
+[INFO] Console - 
+[INFO] Console - Finished successfully in 0 hours 0 minutes 3.226 seconds.

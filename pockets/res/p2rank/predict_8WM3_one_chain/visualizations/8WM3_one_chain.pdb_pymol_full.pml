@@ -140,7 +140,7 @@ import glob
 for f in glob.glob("../../../fpocket/8WM3_one_chain_out/pockets/*.pdb"):
     cmd.load(f)
     
-for f in glob.glob("../../../dogsidescorer/dogsitescorer_8WM3_one_chain/residues/*.pdb"):
+for f in glob.glob("../../../dogside3/dogside3_8WM3_one_chain/residues/*.pdb"):
     cmd.load(f)
 python end
 

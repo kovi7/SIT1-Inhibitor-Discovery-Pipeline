@@ -131,13 +131,13 @@ import glob
 for f in glob.glob("../../../fpocket/SIT1_Model_OO_out/pockets/*.pdb"):
     cmd.load(f)
     
-for f in glob.glob("../../../dogside3/dogside3_SIT1_Model_OO/residues/*.pdb"):
+for f in glob.glob("../../../dogsite3/dogsite3_SIT1_Model_OO/residues/*.pdb"):
     cmd.load(f)
 python end
 
 run ../../show_spheres.py
 run ../../../fpocket/show_spheres.py
-run ../../../dogsidescorer/show_spheres.py
+run ../../../dogsitescorer/show_spheres.py
 
 deselect
 orient

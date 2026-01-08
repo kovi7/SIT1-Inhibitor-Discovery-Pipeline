@@ -7,7 +7,7 @@ from sklearn.cluster import DBSCAN
 from collections import Counter
 
 
-CONFIRMATION_NAME = "8I91_one_chain"
+CONFIRMATION_NAME = "8WM3_one_chain"
 
 def get_dogsite3_pockets():
     def get_pocket(file):
@@ -84,7 +84,11 @@ points = np.array(pocket_centers)
 clustering = DBSCAN(eps=5.0, min_samples=1).fit(points)
 
 labels = clustering.labels_.tolist()
-counts = Counter(labels)
+counter = Counter(labels)
+
+def most_common_keys(counter):
+    max_count = max(counter.values())
+    return [k for k, v in counter.items() if v == max_count]
 
 df = pd.DataFrame({
     "pocket_id": pocket_ids,
@@ -92,5 +96,8 @@ df = pd.DataFrame({
     "label": labels
 })
 
-df_filtered = df[df["label"] == 7]
+print(counter)
+most_common = most_common_keys(counter)
+print(most_common)
+df_filtered = df[df["label"].isin(most_common)]
 print(df_filtered)

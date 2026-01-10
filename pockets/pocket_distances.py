@@ -101,3 +101,5 @@ most_common = most_common_keys(counter)
 print(most_common)
 df_filtered = df[df["label"].isin(most_common)]
 print(df_filtered)
+
+# TODO: Use the pocket with the highest score for one label

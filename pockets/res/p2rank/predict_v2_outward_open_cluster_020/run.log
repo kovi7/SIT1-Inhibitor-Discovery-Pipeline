@@ -1,0 +1,46 @@
+[INFO] Console - predicting pockets for proteins from dataset [cluster_020.pdb]
+[INFO] PredictPocketsRoutine - outdir: p2rank_conformations/cluster_020
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Dataset - processing dataset [cluster_020.pdb] using 0 threads
+[INFO] Dataset - 
+------------------------------------------------------------------------------------------------------------------------
+processing [cluster_020.pdb] (1/1)
+------------------------------------------------------------------------------------------------------------------------
+
+[INFO] Console - processing [cluster_020.pdb] (1/1)
+[INFO] Protein - loading protein [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/conformations_filtered/SLC6A20_v2/cleaned_conformations/outward_open/cluster_020.pdb]
+[INFO] PdbUtils - loading file [conformations_filtered/SLC6A20_v2/cleaned_conformations/outward_open/cluster_020.pdb]
+[INFO] Struct - groups in chain A: 555
+[INFO] Struct - groups in chain A: 555
+[INFO] Struct - 555 groups in chain A
+[INFO] Protein - structure atoms: 2736
+[INFO] Protein - protein   atoms: 2736
+[INFO] Protein - ignoring ligands
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Protein - SAS points: 9301
+[INFO] Protein - exposed protein atoms: 2660 of 2736
+[INFO] InstancePredictor - Creating WekaInstancePredictor
+[INFO] SLinkClusterer - clustering [137] elements
+[INFO] SLinkClusterer - clusters: [id:6( 1 ), id:36( 4 ), id:43( 2 ), id:52( 2 ), id:54( 2 ), id:61( 1 ), id:63( 4 ), id:64( 1 ), id:68( 1 ), id:75( 2 ), id:76( 1 ), id:81( 25 ), id:83( 5 ), id:84( 1 ), id:104( 32 ), id:105( 1 ), id:111( 13 ), id:112( 2 ), id:113( 2 ), id:119( 1 ), id:125( 23 ), id:129( 2 ), id:130( 5 ), id:131( 4 )]
+[INFO] SLinkClusterer - clusters together: 137 / 137
+[INFO] PocketPredictor - PREDICTING POCKETS.... ====================================
+[INFO] PocketPredictor - SAS POINTS: 9301
+[INFO] PocketPredictor - LIGANDABLE POINTS: 137
+[INFO] PocketPredictor - CLUSTERS: 24
+[INFO] PocketPredictor - FILTERED CLUSTERS: 9
+[INFO] PocketPredictor - pocket 1 -  surf_atoms:  60   points:  32   score:   10.5
+[INFO] PocketPredictor - pocket 2 -  surf_atoms:  42   points:  25   score:    9.3
+[INFO] PocketPredictor - pocket 3 -  surf_atoms:  50   points:  23   score:    7.6
+[INFO] PocketPredictor - pocket 4 -  surf_atoms:  39   points:  13   score:    6.5
+[INFO] PocketPredictor - pocket 5 -  surf_atoms:  30   points:   5   score:    3.5
+[INFO] PocketPredictor - pocket 6 -  surf_atoms:  26   points:   4   score:    2.8
+[INFO] PocketPredictor - pocket 7 -  surf_atoms:  29   points:   4   score:    2.8
+[INFO] PocketPredictor - pocket 8 -  surf_atoms:  19   points:   5   score:    2.7
+[INFO] PocketPredictor - pocket 9 -  surf_atoms:  15   points:   4   score:    2.0
+[INFO] OldPymolRenderer - copying [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/conformations_filtered/SLC6A20_v2/cleaned_conformations/outward_open/cluster_020.pdb] to [p2rank_conformations/cluster_020/visualizations/data/cluster_020.pdb]
+[INFO] Console - predicting pockets finished in 0 hours 0 minutes 2.878 seconds
+[INFO] Console - results saved to directory [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/p2rank_conformations/cluster_020]
+[INFO] Console - 
+[INFO] Console - ----------------------------------------------------------------------------------------------
+[INFO] Console -  finished successfully in 0 hours 0 minutes 3.208 seconds
+[INFO] Console - ----------------------------------------------------------------------------------------------

@@ -17,7 +17,7 @@ Course: **MEET-EU 2025-26**
 - Julia Świątkowska ([@julx666](https://github.com/julx666))
 - Julia Karmowska ([@jkarmowska](https://github.com/jkarmowska))
 - Justyna Kowalska ([@kovi7](https://github.com/kovi7))
-- Zofia Hendrysiak ()
+- Zofia Hendrysiak ([@hendrysiakz](https://github.com/hendrysiakz))
 
 ## Project goal
 Identify a shortlist candidate inhibitors predicted to bind SLC6A20 with plausible interactions and improved selectivity versus close homologs, especially SLC6A19 (B0AT1) and Provide a fully automated, reproducible pipeline that runs end-to-end on example inputs without manual intervention, producing final ranked compounds and the supporting evidence.

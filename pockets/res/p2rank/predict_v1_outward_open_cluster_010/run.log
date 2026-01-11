@@ -1,0 +1,51 @@
+[INFO] Console - predicting pockets for proteins from dataset [cluster_010.pdb]
+[INFO] PredictPocketsRoutine - outdir: p2rank_conformations/cluster_010
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Dataset - processing dataset [cluster_010.pdb] using 0 threads
+[INFO] Dataset - 
+------------------------------------------------------------------------------------------------------------------------
+processing [cluster_010.pdb] (1/1)
+------------------------------------------------------------------------------------------------------------------------
+
+[INFO] Console - processing [cluster_010.pdb] (1/1)
+[INFO] Protein - loading protein [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/conformations_filtered/SLC6A20_v1/cleaned_conformations/outward_open/cluster_010.pdb]
+[INFO] PdbUtils - loading file [conformations_filtered/SLC6A20_v1/cleaned_conformations/outward_open/cluster_010.pdb]
+[INFO] Struct - groups in chain A: 592
+[INFO] Struct - groups in chain A: 592
+[INFO] Struct - 592 groups in chain A
+[INFO] Protein - structure atoms: 2918
+[INFO] Protein - protein   atoms: 2918
+[INFO] Protein - ignoring ligands
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Protein - SAS points: 9048
+[INFO] Protein - exposed protein atoms: 2793 of 2918
+[INFO] InstancePredictor - Creating WekaInstancePredictor
+[INFO] SLinkClusterer - clustering [314] elements
+[INFO] SLinkClusterer - clusters: [id:18( 1 ), id:29( 1 ), id:42( 45 ), id:102( 3 ), id:113( 3 ), id:188( 77 ), id:190( 1 ), id:210( 12 ), id:227( 1 ), id:230( 1 ), id:235( 11 ), id:244( 1 ), id:248( 16 ), id:252( 13 ), id:256( 7 ), id:283( 38 ), id:287( 1 ), id:290( 15 ), id:293( 2 ), id:306( 47 ), id:309( 4 ), id:312( 13 ), id:313( 1 )]
+[INFO] SLinkClusterer - clusters together: 314 / 314
+[INFO] PocketPredictor - PREDICTING POCKETS.... ====================================
+[INFO] PocketPredictor - SAS POINTS: 9048
+[INFO] PocketPredictor - LIGANDABLE POINTS: 314
+[INFO] PocketPredictor - CLUSTERS: 23
+[INFO] PocketPredictor - FILTERED CLUSTERS: 14
+[INFO] PocketPredictor - pocket 1 -  surf_atoms: 102   points:  77   score:   25.7
+[INFO] PocketPredictor - pocket 2 -  surf_atoms:  68   points:  47   score:   17.2
+[INFO] PocketPredictor - pocket 3 -  surf_atoms:  74   points:  45   score:   14.0
+[INFO] PocketPredictor - pocket 4 -  surf_atoms:  69   points:  38   score:   13.8
+[INFO] PocketPredictor - pocket 5 -  surf_atoms:  45   points:  13   score:    7.2
+[INFO] PocketPredictor - pocket 6 -  surf_atoms:  35   points:  16   score:    6.7
+[INFO] PocketPredictor - pocket 7 -  surf_atoms:  43   points:  12   score:    6.5
+[INFO] PocketPredictor - pocket 8 -  surf_atoms:  46   points:  11   score:    5.9
+[INFO] PocketPredictor - pocket 9 -  surf_atoms:  38   points:  13   score:    5.4
+[INFO] PocketPredictor - pocket10 -  surf_atoms:  27   points:  15   score:    5.0
+[INFO] PocketPredictor - pocket11 -  surf_atoms:  28   points:   7   score:    3.3
+[INFO] PocketPredictor - pocket12 -  surf_atoms:  20   points:   4   score:    2.7
+[INFO] PocketPredictor - pocket13 -  surf_atoms:  19   points:   3   score:    2.1
+[INFO] PocketPredictor - pocket14 -  surf_atoms:  10   points:   3   score:    0.7
+[INFO] OldPymolRenderer - copying [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/conformations_filtered/SLC6A20_v1/cleaned_conformations/outward_open/cluster_010.pdb] to [p2rank_conformations/cluster_010/visualizations/data/cluster_010.pdb]
+[INFO] Console - predicting pockets finished in 0 hours 0 minutes 2.832 seconds
+[INFO] Console - results saved to directory [/Users/zosia/Documents/Studies/Bioinformatics/Warsaw_Team_5/p2rank_conformations/cluster_010]
+[INFO] Console - 
+[INFO] Console - ----------------------------------------------------------------------------------------------
+[INFO] Console -  finished successfully in 0 hours 0 minutes 3.180 seconds
+[INFO] Console - ----------------------------------------------------------------------------------------------

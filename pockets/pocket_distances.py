@@ -38,7 +38,7 @@ def pdb_bbox_and_avg(pdb_path, residue_ids):
     ----------
     pdb_path : str
         Path to the PDB file.
-    residue_ids : iterable of str
+    residue_ids : iterable of str. None if all should be considered.
         Residue ids to include (e.g. ["563", "567"]).
 
     Returns
@@ -55,18 +55,20 @@ def pdb_bbox_and_avg(pdb_path, residue_ids):
     ValueError
         If no atoms with the given residue names are found in the file.
     """
-    residue_ids = set(residue_ids)
+    if residue_ids:
+        residue_ids = set(residue_ids)
     coords = []
 
     with open(pdb_path) as f:
         for line in f:
             if line.startswith("ATOM"):
                 res_id = line[23:26].strip()
-                if res_id in residue_ids:
-                    x = float(line[30:38])
-                    y = float(line[38:46])
-                    z = float(line[46:54])
-                    coords.append([x, y, z])
+                if residue_ids and res_id not in residue_ids:
+                    continue
+                x = float(line[30:38])
+                y = float(line[38:46])
+                z = float(line[46:54])
+                coords.append([x, y, z])
     if not coords:
         raise ValueError("No atoms found for given residue names")
 
@@ -87,14 +89,8 @@ def get_dogsite3_pockets(confirmation_name):
                     pocket_label = "dogsite3_" + pocket_id
                     break
 
-        mol = Chem.MolFromPDBFile(file, removeHs=False)
-        conf = mol.GetConformer()
-
-        coords = conf.GetPositions()      # (N, 3) Array
-        center = coords.mean(axis=0)
-        bbox_mins = coords.min(axis=0)
-        bbox_maxs = coords.max(axis=0)
-        return Pocket(id=pocket_id, label=pocket_label, center=center, min=bbox_mins, max=bbox_maxs)
+        mins, maxs, avg = pdb_bbox_and_avg(file, None)
+        return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
     pdb_files = list(Path("res\\dogsite3\\dogsite3_" + confirmation_name + "\\residues").glob("*.pdb"))
     pockets = []
@@ -108,14 +104,8 @@ def get_fpocket_pockets(confirmation_name):
     def get_pocket(file):
         pocket_id = file.stem[6:-4]
         pocket_label = "fpocket_" + pocket_id
-        mol = Chem.MolFromPDBFile(file, removeHs=False)
-        conf = mol.GetConformer()
-
-        coords = conf.GetPositions()      # (N, 3) Array
-        center = coords.mean(axis=0)
-        bbox_mins = coords.min(axis=0)
-        bbox_maxs = coords.max(axis=0)
-        return Pocket(id=pocket_id, label=pocket_label, center=center, min=bbox_mins, max=bbox_maxs)
+        mins, maxs, avg = pdb_bbox_and_avg(file, None)
+        return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
     pdb_files = list(Path("res\\fpocket\\" + confirmation_name + "_out\\pockets").glob("*.pdb"))
     pockets = []
@@ -159,6 +149,8 @@ pdb_files = list(Path("res").glob("*.pdb"))
 
 for pdb_file in pdb_files:
     pdb_file_name = pdb_file.stem
+    if pdb_file_name == "v2_inward_open_cluster_048":
+        continue
 
     pockets = []
     pockets += get_dogsite3_pockets(pdb_file_name)
@@ -196,7 +188,7 @@ for pdb_file in pdb_files:
             [p for p in pockets if p.label in pocket_labels]
         ))
 
-    with open("res\\" + pdb_file_name + ".json", "w") as f:
+    with open("res\\_merged_pockets\\" + pdb_file_name + ".json", "w") as f:
         json.dump([asdict(p) for p in merged_pockets], f,
             default=lambda o: o.tolist() if isinstance(o, np.ndarray) else o,
             indent=4,

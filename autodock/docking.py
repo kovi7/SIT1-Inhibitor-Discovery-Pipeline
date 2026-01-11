@@ -8,11 +8,11 @@ import subprocess
 
 # pip install -q rdkit meeko py3Dmol gemmi Bio pandas
 
+# unzip ligands_pdbqt.zip -d /ligands_pdbqt
+
+
 # --- INPUTS ---
 OUTPUT_NAME = "docking_result"
-LIGANDS_CSV = "ligands.csv"
-LIGAND_OUTPUT_DIR = "ligands_pdbqt"
-OUTPUT_DIR = "docking_output"
 CENTERS_FILE = "centers.csv"
 
 # --- GRID BOX ---

@@ -144,13 +144,10 @@ def get_p2rank_pockets(confirmation_name):
     return pockets
 
 
-    
 pdb_files = list(Path("res").glob("*.pdb"))
 
 for pdb_file in pdb_files:
     pdb_file_name = pdb_file.stem
-    if pdb_file_name == "v2_inward_open_cluster_048":
-        continue
 
     pockets = []
     pockets += get_dogsite3_pockets(pdb_file_name)
@@ -187,6 +184,8 @@ for pdb_file in pdb_files:
         merged_pockets.append(merge_many_pockets(
             [p for p in pockets if p.label in pocket_labels]
         ))
+
+    print(len(merged_pockets))
 
     with open("res\\_merged_pockets\\" + pdb_file_name + ".json", "w") as f:
         json.dump([asdict(p) for p in merged_pockets], f,

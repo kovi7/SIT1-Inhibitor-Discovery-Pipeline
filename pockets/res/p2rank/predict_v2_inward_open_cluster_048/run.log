@@ -1,0 +1,40 @@
+[INFO] Console - predicting pockets for proteins from dataset [v2_inward_open_cluster_048.pdb]
+[INFO] PredictPocketsRoutine - outdir: /home/tzillmann/p2rank-2.5.1/distro/test_output/predict_v2_inward_open_cluster_048
+[INFO] Model - Loading model from directory (v3 format): /home/tzillmann/p2rank-2.5.1/distro/models/default
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Dataset - processing dataset [v2_inward_open_cluster_048.pdb] using 0 threads
+[INFO] Dataset - 
+------------------------------------------------------------------------------------------------------------------------
+processing [v2_inward_open_cluster_048.pdb] (1/1)
+------------------------------------------------------------------------------------------------------------------------
+
+[INFO] Console - processing [v2_inward_open_cluster_048.pdb] (1/1)
+[INFO] Protein - loading protein [/home/tzillmann/p2rank-2.5.1/distro/test_data/v2_inward_open_cluster_048.pdb]
+[INFO] PdbUtils - loading file [test_data/v2_inward_open_cluster_048.pdb]
+[INFO] Struct - all groups in chain A: 555
+[INFO] Struct - all groups in chain A: 555
+[INFO] Struct - 555 groups in chain A
+[INFO] Protein - structure atoms: 2736
+[INFO] Protein - protein   atoms: 2736
+[INFO] Protein - ignoring ligands
+[INFO] FeatureSetup - enabledFeatures: [chem, volsite, protrusion, bfactor, atom_table]
+[INFO] Protein - SAS points: 9726
+[INFO] Protein - exposed protein atoms: 2654 of 2736
+[INFO] SLinkClusterer - clustering [97] elements
+[INFO] SLinkClusterer - clusters: [id:14( 24 ), id:35( 1 ), id:50( 7 ), id:65( 39 ), id:88( 20 ), id:92( 1 ), id:95( 5 )]
+[INFO] SLinkClusterer - clusters together: 97 / 97
+[INFO] PocketPredictor - PREDICTING POCKETS.... ====================================
+[INFO] PocketPredictor - SAS POINTS: 9726
+[INFO] PocketPredictor - LIGANDABLE POINTS: 97
+[INFO] PocketPredictor - CLUSTERS: 7
+[INFO] PocketPredictor - FILTERED CLUSTERS: 5
+[INFO] PocketPredictor - pocket 1 -  surf_atoms:  48   points:  39   score:   11.5
+[INFO] PocketPredictor - pocket 2 -  surf_atoms:  53   points:  24   score:    8.6
+[INFO] PocketPredictor - pocket 3 -  surf_atoms:  42   points:  20   score:    6.4
+[INFO] PocketPredictor - pocket 4 -  surf_atoms:  26   points:   5   score:    3.2
+[INFO] PocketPredictor - pocket 5 -  surf_atoms:  17   points:   7   score:    2.3
+[INFO] PredictionVisualizer - copying [/home/tzillmann/p2rank-2.5.1/distro/test_data/v2_inward_open_cluster_048.pdb] to [/home/tzillmann/p2rank-2.5.1/distro/test_output/predict_v2_inward_open_cluster_048/visualizations/data/v2_inward_open_cluster_048.pdb]
+[INFO] Console - predicting pockets finished in 0 hours 0 minutes 4.195 seconds
+[INFO] Console - results saved to directory [/home/tzillmann/p2rank-2.5.1/distro/test_output/predict_v2_inward_open_cluster_048]
+[INFO] Console - 
+[INFO] Console - Finished successfully in 0 hours 0 minutes 5.550 seconds.

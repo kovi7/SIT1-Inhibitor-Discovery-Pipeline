@@ -28,11 +28,16 @@ RESULTS_ROOT = "docking_results"
 
 # centers = pd.read_csv(CENTERS_FILE)
 
+CLUSTER_NAMES = []
+
 for f in os.listdir(PROTEIN_DIR):
     if not f.lower().endswith(".pdb"):
         continue
 
     name = os.path.splitext(f)[0]
+    if name not in CLUSTER_NAMES:
+        continue
+
     input_path = os.path.join(PROTEIN_DIR, f)
     output_path = os.path.join(PROTEIN_PDBQT_DIR, f"{name}.pdbqt")
     pockets_path = os.path.join(POCKETS_DIR, f"{name}.json")

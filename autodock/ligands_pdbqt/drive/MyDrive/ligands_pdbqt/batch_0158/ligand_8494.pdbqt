@@ -1,0 +1,22 @@
+REMARK SMILES [NH3+][C@H](CCl)C(=O)[O-]
+REMARK SMILES IDX 2 1 1 2 3 6 4 7 5 8 6 9 7 10
+REMARK H PARENT 1 3 1 4 1 5
+ROOT
+ATOM      1  C   UNL     1       0.083   0.041  -0.474  1.00  0.00     0.242 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  N   UNL     1      -0.537  -1.279  -0.024  1.00  0.00    -0.349 N 
+ATOM      3  H   UNL     1      -0.842  -1.841  -0.820  1.00  0.00     0.345 HD
+ATOM      4  H   UNL     1       0.031  -1.800   0.646  1.00  0.00     0.345 HD
+ATOM      5  H   UNL     1      -1.423  -0.941   0.428  1.00  0.00     0.345 HD
+ENDBRANCH   1   2
+BRANCH   1   6
+ATOM      6  C   UNL     1       1.156   0.503   0.502  1.00  0.00     0.180 C 
+ATOM      7  Cl  UNL     1       2.327  -0.818   0.813  1.00  0.00    -0.120 Cl
+ENDBRANCH   1   6
+BRANCH   1   8
+ATOM      8  C   UNL     1      -0.988   1.151  -0.415  1.00  0.00     0.100 C 
+ATOM      9  O   UNL     1      -0.677   2.276  -0.853  1.00  0.00    -0.544 OA
+ATOM     10  O   UNL     1      -2.054   0.683   0.105  1.00  0.00    -0.544 OA
+ENDBRANCH   1   8
+TORSDOF 3

@@ -1,0 +1,17 @@
+REMARK SMILES O=S(O)(O)=S
+REMARK SMILES IDX 1 1 2 2 5 3 3 4 4 6
+REMARK H PARENT 3 5 4 7
+ROOT
+ATOM      1  O   UNL     1       0.066   1.125   1.294  1.00  0.00    -0.199 OA
+ATOM      2  S   UNL     1       0.037   0.339   0.092  1.00  0.00     0.263 S 
+ATOM      3  S   UNL     1      -0.722   1.391  -1.450  1.00  0.00     0.038 S 
+ENDROOT
+BRANCH   2   4
+ATOM      4  O   UNL     1       1.480  -0.230  -0.313  1.00  0.00    -0.285 OA
+ATOM      5  H   UNL     1       1.404  -0.833  -1.080  1.00  0.00     0.234 HD
+ENDBRANCH   2   4
+BRANCH   2   6
+ATOM      6  O   UNL     1      -0.865  -0.965   0.322  1.00  0.00    -0.285 OA
+ATOM      7  H   UNL     1      -1.401  -0.827   1.135  1.00  0.00     0.234 HD
+ENDBRANCH   2   6
+TORSDOF 2

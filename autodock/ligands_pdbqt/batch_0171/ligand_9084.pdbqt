@@ -1,0 +1,22 @@
+REMARK SMILES FC(F)OC(Cl)C(F)(F)F
+REMARK SMILES IDX 4 1 2 2 1 3 3 4 5 5 6 6 7 7 8 8 9 9 10 10
+REMARK H PARENT
+ROOT
+ATOM      1  O   UNL     1       0.562  -1.081   0.231  1.00  0.00    -0.294 OA
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1       1.571  -0.369  -0.450  1.00  0.00     0.485 C 
+ATOM      3  F   UNL     1       1.797   0.776   0.227  1.00  0.00    -0.179 F 
+ATOM      4  F   UNL     1       2.702  -1.107  -0.375  1.00  0.00    -0.179 F 
+ENDBRANCH   1   2
+BRANCH   1   5
+ATOM      5  C   UNL     1      -0.746  -0.603  -0.084  1.00  0.00     0.320 C 
+ATOM      6  Cl  UNL     1      -1.891  -1.638   0.839  1.00  0.00    -0.081 Cl
+BRANCH   5   7
+ATOM      7  C   UNL     1      -1.027   0.889   0.181  1.00  0.00     0.428 C 
+ATOM      8  F   UNL     1      -2.334   1.190  -0.009  1.00  0.00    -0.167 F 
+ATOM      9  F   UNL     1      -0.333   1.657  -0.698  1.00  0.00    -0.167 F 
+ATOM     10  F   UNL     1      -0.689   1.275   1.427  1.00  0.00    -0.167 F 
+ENDBRANCH   5   7
+ENDBRANCH   1   5
+TORSDOF 3

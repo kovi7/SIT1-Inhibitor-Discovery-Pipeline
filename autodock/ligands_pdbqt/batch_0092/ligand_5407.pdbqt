@@ -1,0 +1,42 @@
+REMARK SMILES CCCc1oc(CCC(=O)O)c(C(=O)O)c1C
+REMARK SMILES IDX 7 1 6 2 4 3 5 4 16 5 12 6 17 7 3 8 2 9 1 10 13 11 14 12
+REMARK SMILES IDX 15 13 8 15 9 16 10 17 11 18
+REMARK H PARENT 15 14 11 19
+ROOT
+ATOM      1  C   UNL     1       2.267   0.549  -1.381  1.00  0.00     0.088 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1       0.924   0.810  -0.781  1.00  0.00     0.119 A 
+ATOM      3  C   UNL     1      -1.176   0.300  -0.407  1.00  0.00     0.107 A 
+ATOM      4  O   UNL     1      -0.054  -0.092  -1.062  1.00  0.00    -0.465 OA
+ATOM      5  C   UNL     1      -0.946   1.475   0.285  1.00  0.00     0.005 A 
+ATOM      6  C   UNL     1       0.430   1.819   0.032  1.00  0.00     0.104 A 
+ATOM      7  C   UNL     1      -1.924   2.222   1.118  1.00  0.00     0.049 C 
+BRANCH   3   8
+ATOM      8  C   UNL     1      -2.358  -0.589  -0.569  1.00  0.00     0.075 C 
+BRANCH   8   9
+ATOM      9  C   UNL     1      -2.527  -1.561   0.600  1.00  0.00     0.005 C 
+ATOM     10  C   UNL     1      -1.424  -2.609   0.674  1.00  0.00     0.004 C 
+ENDBRANCH   8   9
+ENDBRANCH   3   8
+BRANCH   6  11
+ATOM     11  C   UNL     1       1.208   2.953   0.491  1.00  0.00     0.339 C 
+ATOM     12  O   UNL     1       2.359   3.212   0.166  1.00  0.00    -0.246 OA
+BRANCH  11  13
+ATOM     13  O   UNL     1       0.561   3.778   1.345  1.00  0.00    -0.478 OA
+ATOM     14  H   UNL     1       1.237   4.459   1.539  1.00  0.00     0.297 HD
+ENDBRANCH  11  13
+ENDBRANCH   6  11
+ENDBRANCH   1   2
+BRANCH   1  15
+ATOM     15  C   UNL     1       2.493  -0.900  -1.803  1.00  0.00     0.130 C 
+BRANCH  15  16
+ATOM     16  C   UNL     1       2.540  -1.825  -0.618  1.00  0.00     0.303 C 
+ATOM     17  O   UNL     1       2.871  -1.551   0.523  1.00  0.00    -0.252 OA
+BRANCH  16  18
+ATOM     18  O   UNL     1       2.223  -3.093  -0.949  1.00  0.00    -0.481 OA
+ATOM     19  H   UNL     1       2.292  -3.578  -0.100  1.00  0.00     0.296 HD
+ENDBRANCH  16  18
+ENDBRANCH  15  16
+ENDBRANCH   1  15
+TORSDOF 8

@@ -1,0 +1,40 @@
+REMARK SMILES N[C@@H](Cc1c(O)[nH]c2ccccc12)C(=O)O
+REMARK SMILES IDX 2 1 1 2 3 5 4 6 5 7 13 8 7 9 12 10 8 11 11 12 9 13 10 14
+REMARK SMILES IDX 6 16 14 18 15 19 16 20
+REMARK H PARENT 1 3 1 4 7 15 6 17 16 21
+ROOT
+ATOM      1  C   UNL     1      -2.201   0.249  -0.044  1.00  0.00     0.166 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  N   UNL     1      -1.788   1.402   0.793  1.00  0.00    -0.318 NA
+ATOM      3  H   UNL     1      -2.483   2.142   0.668  1.00  0.00     0.119 HD
+ATOM      4  H   UNL     1      -0.906   1.766   0.431  1.00  0.00     0.119 HD
+ENDBRANCH   1   2
+BRANCH   1   5
+ATOM      5  C   UNL     1      -1.261  -0.955   0.148  1.00  0.00     0.072 C 
+BRANCH   5   6
+ATOM      6  C   UNL     1       0.075  -0.762  -0.511  1.00  0.00     0.023 A 
+ATOM      7  C   UNL     1       0.415  -1.081  -1.813  1.00  0.00     0.192 A 
+ATOM      8  C   UNL     1       1.249  -0.202   0.096  1.00  0.00     0.007 A 
+ATOM      9  N   UNL     1       1.718  -0.722  -2.014  1.00  0.00    -0.326 N 
+ATOM     10  C   UNL     1       1.546   0.302   1.379  1.00  0.00     0.011 A 
+ATOM     11  C   UNL     1       2.255  -0.185  -0.870  1.00  0.00     0.049 A 
+ATOM     12  C   UNL     1       2.826   0.798   1.648  1.00  0.00     0.001 A 
+ATOM     13  C   UNL     1       3.542   0.306  -0.620  1.00  0.00     0.027 A 
+ATOM     14  C   UNL     1       3.808   0.799   0.661  1.00  0.00     0.002 A 
+ATOM     15  H   UNL     1       2.211  -0.850  -2.886  1.00  0.00     0.170 HD
+BRANCH   7  16
+ATOM     16  O   UNL     1      -0.261  -1.633  -2.810  1.00  0.00    -0.494 OA
+ATOM     17  H   UNL     1      -1.125  -1.919  -2.464  1.00  0.00     0.295 HD
+ENDBRANCH   7  16
+ENDBRANCH   5   6
+ENDBRANCH   1   5
+BRANCH   1  18
+ATOM     18  C   UNL     1      -3.643  -0.148   0.289  1.00  0.00     0.320 C 
+ATOM     19  O   UNL     1      -4.110  -1.276   0.315  1.00  0.00    -0.251 OA
+BRANCH  18  20
+ATOM     20  O   UNL     1      -4.449   0.921   0.493  1.00  0.00    -0.480 OA
+ATOM     21  H   UNL     1      -5.319   0.522   0.703  1.00  0.00     0.296 HD
+ENDBRANCH  18  20
+ENDBRANCH   1  18
+TORSDOF 6

@@ -1,0 +1,32 @@
+REMARK SMILES O=C(O)[C@@H](S)Cc1ccc(I)cc1
+REMARK SMILES IDX 4 1 2 2 1 3 3 4 5 6 6 8 7 9 8 10 13 11 9 12 12 13 10 14
+REMARK SMILES IDX 11 15
+REMARK H PARENT 3 5 5 7
+ROOT
+ATOM      1  C   UNL     1       1.957   0.489   0.439  1.00  0.00     0.157 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1       2.144  -0.982   0.761  1.00  0.00     0.316 C 
+ATOM      3  O   UNL     1       2.220  -1.460   1.883  1.00  0.00    -0.251 OA
+BRANCH   2   4
+ATOM      4  O   UNL     1       2.286  -1.782  -0.316  1.00  0.00    -0.480 OA
+ATOM      5  H   UNL     1       2.464  -2.664   0.073  1.00  0.00     0.296 HD
+ENDBRANCH   2   4
+ENDBRANCH   1   2
+BRANCH   1   6
+ATOM      6  S   UNL     1       3.595   1.210   0.034  1.00  0.00    -0.164 SA
+ATOM      7  H   UNL     1       3.194   2.489  -0.007  1.00  0.00     0.103 HD
+ENDBRANCH   1   6
+BRANCH   1   8
+ATOM      8  C   UNL     1       0.968   0.735  -0.706  1.00  0.00     0.061 C 
+BRANCH   8   9
+ATOM      9  C   UNL     1      -0.451   0.353  -0.342  1.00  0.00    -0.046 A 
+ATOM     10  C   UNL     1      -1.006  -0.846  -0.810  1.00  0.00     0.005 A 
+ATOM     11  C   UNL     1      -1.223   1.186   0.480  1.00  0.00     0.005 A 
+ATOM     12  C   UNL     1      -2.309  -1.208  -0.462  1.00  0.00     0.015 A 
+ATOM     13  C   UNL     1      -2.527   0.825   0.829  1.00  0.00     0.015 A 
+ATOM     14  C   UNL     1      -3.065  -0.371   0.357  1.00  0.00     0.013 A 
+ATOM     15  I   UNL     1      -5.004  -0.908   0.875  1.00  0.00    -0.044 I 
+ENDBRANCH   8   9
+ENDBRANCH   1   8
+TORSDOF 5

@@ -1,0 +1,33 @@
+REMARK SMILES O=c1c(I)cn(CC(O)CO)cc1I
+REMARK SMILES IDX 8 1 7 2 6 3 1 4 2 5 3 6 13 7 5 8 12 9 4 10 14 11 9 12 10 14
+REMARK SMILES IDX 11 15
+REMARK H PARENT 9 13 11 16
+ROOT
+ATOM      1  C   UNL     1      -1.739  -0.851   0.509  1.00  0.00     0.159 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1      -0.464  -0.595   1.344  1.00  0.00     0.155 C 
+BRANCH   2   3
+ATOM      3  N   UNL     1       0.694  -0.148   0.534  1.00  0.00    -0.349 N 
+ATOM      4  O   UNL     1       3.878   1.075  -1.694  1.00  0.00    -0.287 OA
+ATOM      5  C   UNL     1       2.915   0.707  -1.025  1.00  0.00     0.208 C 
+ATOM      6  C   UNL     1       2.513  -0.740  -0.955  1.00  0.00     0.078 C 
+ATOM      7  C   UNL     1       2.082   1.682  -0.240  1.00  0.00     0.078 C 
+ATOM      8  C   UNL     1       1.453  -1.056  -0.195  1.00  0.00     0.104 C 
+ATOM      9  C   UNL     1       1.053   1.194   0.469  1.00  0.00     0.104 C 
+ATOM     10  I   UNL     1       3.566  -2.148  -1.997  1.00  0.00    -0.038 I 
+ATOM     11  I   UNL     1       2.529   3.677  -0.283  1.00  0.00    -0.038 I 
+ENDBRANCH   2   3
+ENDBRANCH   1   2
+BRANCH   1  12
+ATOM     12  O   UNL     1      -1.561  -1.982  -0.351  1.00  0.00    -0.389 OA
+ATOM     13  H   UNL     1      -2.376  -2.100  -0.869  1.00  0.00     0.211 HD
+ENDBRANCH   1  12
+BRANCH   1  14
+ATOM     14  C   UNL     1      -2.200   0.376  -0.285  1.00  0.00     0.189 C 
+BRANCH  14  15
+ATOM     15  O   UNL     1      -2.513   1.464   0.577  1.00  0.00    -0.394 OA
+ATOM     16  H   UNL     1      -3.428   1.343   0.888  1.00  0.00     0.210 HD
+ENDBRANCH  14  15
+ENDBRANCH   1  14
+TORSDOF 5

@@ -1,0 +1,44 @@
+REMARK SMILES O=P(O)(O)N[P@@](=O)(O)OP(=O)(O)O
+REMARK SMILES IDX 6 1 7 2 5 3 2 5 1 6 3 7 4 9 8 11 9 13 10 14 11 15 12 16
+REMARK SMILES IDX 13 18
+REMARK H PARENT 5 4 3 8 4 10 8 12 12 17 13 19
+ROOT
+ATOM      1  P   UNL     1      -0.179  -0.483  -0.710  1.00  0.00     0.421 P 
+ATOM      2  O   UNL     1       0.270  -1.626   0.141  1.00  0.00    -0.240 OA
+ENDROOT
+BRANCH   1   3
+ATOM      3  N   UNL     1      -1.224   0.636  -0.203  1.00  0.00    -0.124 NA
+ATOM      4  H   UNL     1      -1.732   0.984  -1.003  1.00  0.00     0.147 HD
+BRANCH   3   5
+ATOM      5  P   UNL     1      -2.194  -0.125   0.820  1.00  0.00     0.409 P 
+ATOM      6  O   UNL     1      -2.947  -1.330   0.384  1.00  0.00    -0.241 OA
+BRANCH   5   7
+ATOM      7  O   UNL     1      -3.179   1.040   1.306  1.00  0.00    -0.312 OA
+ATOM      8  H   UNL     1      -2.718   1.896   1.370  1.00  0.00     0.222 HD
+ENDBRANCH   5   7
+BRANCH   5   9
+ATOM      9  O   UNL     1      -1.422  -0.332   2.197  1.00  0.00    -0.312 OA
+ATOM     10  H   UNL     1      -1.964  -0.856   2.817  1.00  0.00     0.222 HD
+ENDBRANCH   5   9
+ENDBRANCH   3   5
+ENDBRANCH   1   3
+BRANCH   1  11
+ATOM     11  O   UNL     1      -0.818  -1.008  -2.084  1.00  0.00    -0.312 OA
+ATOM     12  H   UNL     1      -0.338  -1.782  -2.433  1.00  0.00     0.222 HD
+ENDBRANCH   1  11
+BRANCH   1  13
+ATOM     13  O   UNL     1       1.082   0.298  -1.299  1.00  0.00    -0.195 OA
+BRANCH  13  14
+ATOM     14  P   UNL     1       2.324   0.610  -0.357  1.00  0.00     0.477 P 
+ATOM     15  O   UNL     1       2.073   1.429   0.858  1.00  0.00    -0.228 OA
+BRANCH  14  16
+ATOM     16  O   UNL     1       3.392   1.260  -1.353  1.00  0.00    -0.302 OA
+ATOM     17  H   UNL     1       4.173   1.576  -0.865  1.00  0.00     0.223 HD
+ENDBRANCH  14  16
+BRANCH  14  18
+ATOM     18  O   UNL     1       2.982  -0.818  -0.085  1.00  0.00    -0.302 OA
+ATOM     19  H   UNL     1       2.419  -1.371   0.499  1.00  0.00     0.223 HD
+ENDBRANCH  14  18
+ENDBRANCH  13  14
+ENDBRANCH   1  13
+TORSDOF 9

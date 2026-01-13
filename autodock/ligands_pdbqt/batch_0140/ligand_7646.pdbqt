@@ -1,0 +1,19 @@
+REMARK SMILES O=C(O)[C@H]1CCCO1
+REMARK SMILES IDX 1 1 2 2 3 3 4 5 5 6 8 7 6 8 7 9
+REMARK H PARENT 3 4
+ROOT
+ATOM      1  O   UNL     1       2.738  -0.864  -0.326  1.00  0.00    -0.249 OA
+ATOM      2  C   UNL     1       1.848  -0.086  -0.015  1.00  0.00     0.332 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  O   UNL     1       1.880   0.528   1.185  1.00  0.00    -0.479 OA
+ATOM      4  H   UNL     1       2.720   0.230   1.589  1.00  0.00     0.296 HD
+ENDBRANCH   2   3
+BRANCH   2   5
+ATOM      5  C   UNL     1       0.616   0.241  -0.862  1.00  0.00     0.227 C 
+ATOM      6  C   UNL     1      -0.386  -0.900  -0.803  1.00  0.00     0.046 C 
+ATOM      7  O   UNL     1      -0.086   1.421  -0.450  1.00  0.00    -0.367 OA
+ATOM      8  C   UNL     1      -1.302  -0.463   0.314  1.00  0.00     0.032 C 
+ATOM      9  C   UNL     1      -1.342   1.037   0.125  1.00  0.00     0.161 C 
+ENDBRANCH   2   5
+TORSDOF 2

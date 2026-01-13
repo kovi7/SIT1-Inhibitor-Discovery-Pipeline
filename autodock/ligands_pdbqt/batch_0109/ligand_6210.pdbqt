@@ -1,0 +1,78 @@
+REMARK SMILES C[C@H](Cc1cc2c(c(C(N)=O)c1)N(CCCO)CC2)NCCOc1ccccc1OCC(F)(F)F
+REMARK SMILES IDX 20 1 2 3 1 4 3 5 4 6 5 7 12 8 6 9 8 10 7 11 19 12 13 13
+REMARK SMILES IDX 18 14 9 15 10 16 11 17 14 20 15 21 16 22 17 23 21 25 22 26
+REMARK SMILES IDX 23 27 24 28 25 29 29 30 26 31 28 32 27 33 30 34 31 35 32 36
+REMARK SMILES IDX 33 37 34 38 35 39
+REMARK H PARENT 20 2 10 18 10 19 17 24
+ROOT
+ATOM      1  N   UNL     1       1.262  -2.978  -0.450  1.00  0.00    -0.311 NA
+ATOM      2  H   UNL     1       1.258  -3.892  -0.899  1.00  0.00     0.123 HD
+ENDROOT
+BRANCH   1   3
+ATOM      3  C   UNL     1       0.892  -3.132   0.970  1.00  0.00     0.055 C 
+ATOM      4  C   UNL     1       1.681  -4.276   1.612  1.00  0.00     0.024 C 
+BRANCH   3   5
+ATOM      5  C   UNL     1      -0.627  -3.422   1.092  1.00  0.00     0.054 C 
+BRANCH   5   6
+ATOM      6  C   UNL     1      -1.498  -2.247   0.700  1.00  0.00    -0.045 A 
+ATOM      7  C   UNL     1      -2.050  -2.168  -0.584  1.00  0.00     0.009 A 
+ATOM      8  C   UNL     1      -1.715  -1.192   1.604  1.00  0.00     0.019 A 
+ATOM      9  C   UNL     1      -2.827  -1.067  -0.917  1.00  0.00    -0.022 A 
+ATOM     10  C   UNL     1      -2.474  -0.065   1.238  1.00  0.00     0.063 A 
+ATOM     11  C   UNL     1      -3.089  -0.030  -0.019  1.00  0.00     0.053 A 
+ATOM     12  C   UNL     1      -3.466  -0.799  -2.230  1.00  0.00     0.059 C 
+ATOM     13  N   UNL     1      -3.939   0.970  -0.569  1.00  0.00    -0.370 N 
+ATOM     14  C   UNL     1      -4.205   0.518  -1.962  1.00  0.00     0.121 C 
+BRANCH  10  15
+ATOM     15  C   UNL     1      -2.471   1.076   2.188  1.00  0.00     0.250 C 
+ATOM     16  N   UNL     1      -2.444   2.321   1.636  1.00  0.00    -0.366 N 
+ATOM     17  O   UNL     1      -2.440   0.908   3.400  1.00  0.00    -0.269 OA
+ATOM     18  H   UNL     1      -2.630   2.438   0.642  1.00  0.00     0.159 HD
+ATOM     19  H   UNL     1      -2.576   3.113   2.252  1.00  0.00     0.159 HD
+ENDBRANCH  10  15
+BRANCH  13  20
+ATOM     20  C   UNL     1      -5.143   1.241   0.241  1.00  0.00     0.119 C 
+BRANCH  20  21
+ATOM     21  C   UNL     1      -5.777   2.556  -0.215  1.00  0.00     0.049 C 
+BRANCH  21  22
+ATOM     22  C   UNL     1      -6.904   2.983   0.708  1.00  0.00     0.158 C 
+BRANCH  22  23
+ATOM     23  O   UNL     1      -7.474   4.200   0.233  1.00  0.00    -0.396 OA
+ATOM     24  H   UNL     1      -7.969   3.992  -0.581  1.00  0.00     0.210 HD
+ENDBRANCH  22  23
+ENDBRANCH  21  22
+ENDBRANCH  20  21
+ENDBRANCH  13  20
+ENDBRANCH   5   6
+ENDBRANCH   3   5
+ENDBRANCH   1   3
+BRANCH   1  25
+ATOM     25  C   UNL     1       2.563  -2.348  -0.693  1.00  0.00     0.122 C 
+BRANCH  25  26
+ATOM     26  C   UNL     1       2.741  -0.922  -0.139  1.00  0.00     0.245 C 
+BRANCH  26  27
+ATOM     27  O   UNL     1       3.945  -0.384  -0.709  1.00  0.00    -0.488 OA
+BRANCH  27  28
+ATOM     28  C   UNL     1       4.001   0.984  -0.660  1.00  0.00     0.161 A 
+ATOM     29  C   UNL     1       3.059   1.738  -1.376  1.00  0.00     0.050 A 
+ATOM     30  C   UNL     1       5.035   1.634   0.029  1.00  0.00     0.161 A 
+ATOM     31  C   UNL     1       3.106   3.132  -1.360  1.00  0.00     0.004 A 
+ATOM     32  C   UNL     1       5.058   3.034   0.054  1.00  0.00     0.050 A 
+ATOM     33  C   UNL     1       4.105   3.783  -0.639  1.00  0.00     0.004 A 
+BRANCH  30  34
+ATOM     34  O   UNL     1       6.049   1.054   0.746  1.00  0.00    -0.480 OA
+BRANCH  34  35
+ATOM     35  C   UNL     1       6.496  -0.234   0.307  1.00  0.00     0.345 C 
+BRANCH  35  36
+ATOM     36  C   UNL     1       7.907  -0.497   0.806  1.00  0.00     0.422 C 
+ATOM     37  F   UNL     1       8.335  -1.714   0.390  1.00  0.00    -0.167 F 
+ATOM     38  F   UNL     1       7.977  -0.486   2.156  1.00  0.00    -0.167 F 
+ATOM     39  F   UNL     1       8.785   0.418   0.334  1.00  0.00    -0.167 F 
+ENDBRANCH  35  36
+ENDBRANCH  34  35
+ENDBRANCH  30  34
+ENDBRANCH  27  28
+ENDBRANCH  26  27
+ENDBRANCH  25  26
+ENDBRANCH   1  25
+TORSDOF 15

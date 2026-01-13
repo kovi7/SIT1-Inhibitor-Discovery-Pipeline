@@ -1,0 +1,16 @@
+REMARK SMILES O=C(O)CBr
+REMARK SMILES IDX 1 1 2 2 3 3 4 5 5 6
+REMARK H PARENT 3 4
+ROOT
+ATOM      1  O   UNL     1       1.028   0.466  -1.271  1.00  0.00    -0.251 OA
+ATOM      2  C   UNL     1       0.542   0.134  -0.204  1.00  0.00     0.314 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  O   UNL     1       1.344   0.003   0.879  1.00  0.00    -0.481 OA
+ATOM      4  H   UNL     1       2.236   0.226   0.537  1.00  0.00     0.296 HD
+ENDBRANCH   2   3
+BRANCH   2   5
+ATOM      5  C   UNL     1      -0.889  -0.174   0.138  1.00  0.00     0.202 C 
+ATOM      6  Br  UNL     1      -2.010   0.024  -1.435  1.00  0.00    -0.080 Br
+ENDBRANCH   2   5
+TORSDOF 2

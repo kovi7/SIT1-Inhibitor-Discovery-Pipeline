@@ -1,0 +1,17 @@
+REMARK SMILES O=C(O)C(Cl)Cl
+REMARK SMILES IDX 1 1 2 2 3 3 4 5 5 6 6 7
+REMARK H PARENT 3 4
+ROOT
+ATOM      1  O   UNL     1       0.995   1.040   0.983  1.00  0.00    -0.249 OA
+ATOM      2  C   UNL     1       0.550   0.219   0.195  1.00  0.00     0.337 C 
+ENDROOT
+BRANCH   2   3
+ATOM      3  O   UNL     1       1.411  -0.628  -0.422  1.00  0.00    -0.479 OA
+ATOM      4  H   UNL     1       2.287  -0.395  -0.044  1.00  0.00     0.296 HD
+ENDBRANCH   2   3
+BRANCH   2   5
+ATOM      5  C   UNL     1      -0.894  -0.010  -0.215  1.00  0.00     0.281 C 
+ATOM      6  Cl  UNL     1      -1.899   1.389   0.216  1.00  0.00    -0.093 Cl
+ATOM      7  Cl  UNL     1      -1.496  -1.476   0.586  1.00  0.00    -0.093 Cl
+ENDBRANCH   2   5
+TORSDOF 2

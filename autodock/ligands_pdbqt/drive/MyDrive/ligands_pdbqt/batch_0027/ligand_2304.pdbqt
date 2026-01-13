@@ -1,0 +1,13 @@
+REMARK SMILES [O-][Cl+2]([O-])O
+REMARK SMILES IDX 1 1 2 2 3 3 4 4
+REMARK H PARENT 4 5
+ROOT
+ATOM      1  O   UNL     1       0.508   1.613  -0.113  1.00  0.00    -0.321 OA
+ATOM      2  Cl  UNL     1       0.463  -0.002   0.429  1.00  0.00     0.282 Cl
+ATOM      3  O   UNL     1       1.751  -0.904  -0.195  1.00  0.00    -0.321 OA
+ENDROOT
+BRANCH   2   4
+ATOM      4  O   UNL     1      -1.007  -0.686   0.003  1.00  0.00     0.004 OA
+ATOM      5  H   UNL     1      -1.715  -0.021  -0.125  1.00  0.00     0.356 HD
+ENDBRANCH   2   4
+TORSDOF 1

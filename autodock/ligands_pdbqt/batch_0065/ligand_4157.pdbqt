@@ -1,0 +1,41 @@
+REMARK SMILES CC(=O)Oc1cc(C(C)C)c(OCCN(C)C)cc1C
+REMARK SMILES IDX 12 1 11 2 5 3 6 4 19 5 7 6 18 7 20 8 4 9 2 10 3 11 1 12 8 13
+REMARK SMILES IDX 9 14 10 15 13 16 14 17 15 18 16 19 17 20
+REMARK H PARENT
+ROOT
+ATOM      1  O   UNL     1       1.159   0.733  -1.181  1.00  0.00    -0.492 OA
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1      -0.017   0.244  -0.675  1.00  0.00     0.123 A 
+ATOM      3  C   UNL     1      -2.470  -0.586   0.368  1.00  0.00     0.134 A 
+ATOM      4  C   UNL     1      -2.313   0.730  -0.068  1.00  0.00     0.055 A 
+ATOM      5  C   UNL     1      -1.435  -1.515   0.267  1.00  0.00    -0.005 A 
+ATOM      6  C   UNL     1      -1.081   1.167  -0.586  1.00  0.00     0.000 A 
+ATOM      7  C   UNL     1      -0.202  -1.079  -0.242  1.00  0.00     0.054 A 
+ATOM      8  C   UNL     1      -1.603  -2.930   0.736  1.00  0.00     0.048 C 
+BRANCH   3   9
+ATOM      9  O   UNL     1      -3.722  -0.986   0.842  1.00  0.00    -0.426 OA
+BRANCH   9  10
+ATOM     10  C   UNL     1      -3.914  -0.708   2.191  1.00  0.00     0.308 C 
+ATOM     11  O   UNL     1      -3.121  -0.181   2.959  1.00  0.00    -0.252 OA
+ATOM     12  C   UNL     1      -5.283  -1.178   2.585  1.00  0.00     0.139 C 
+ENDBRANCH   9  10
+ENDBRANCH   3   9
+BRANCH   6  13
+ATOM     13  C   UNL     1      -0.922   2.614  -1.040  1.00  0.00     0.017 C 
+ATOM     14  C   UNL     1      -1.180   3.599   0.106  1.00  0.00     0.012 C 
+ATOM     15  C   UNL     1      -1.825   2.924  -2.238  1.00  0.00     0.012 C 
+ENDBRANCH   6  13
+ENDBRANCH   1   2
+BRANCH   1  16
+ATOM     16  C   UNL     1       2.246  -0.160  -1.436  1.00  0.00     0.245 C 
+BRANCH  16  17
+ATOM     17  C   UNL     1       3.142  -0.298  -0.193  1.00  0.00     0.125 C 
+BRANCH  17  18
+ATOM     18  N   UNL     1       4.215  -1.303  -0.334  1.00  0.00    -0.306 NA
+ATOM     19  C   UNL     1       4.867  -1.518   0.961  1.00  0.00     0.105 C 
+ATOM     20  C   UNL     1       5.214  -0.900  -1.327  1.00  0.00     0.105 C 
+ENDBRANCH  17  18
+ENDBRANCH  16  17
+ENDBRANCH   1  16
+TORSDOF 7

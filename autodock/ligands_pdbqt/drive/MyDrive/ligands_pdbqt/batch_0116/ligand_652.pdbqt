@@ -1,0 +1,37 @@
+REMARK SMILES CO[C@H]1[C@H](O)[C@@H](O)[C@@H](O)O[C@@H]1C(=O)O
+REMARK SMILES IDX 3 1 4 2 6 3 8 4 10 5 11 6 2 7 1 8 5 9 12 11 13 12 14 13 7 15
+REMARK SMILES IDX 9 17
+REMARK H PARENT 5 10 14 14 7 16 9 18
+ROOT
+ATOM      1  C   UNL     1      -0.230   0.668  -0.397  1.00  0.00     0.189 C 
+ATOM      2  C   UNL     1      -1.103  -0.594  -0.280  1.00  0.00     0.180 C 
+ATOM      3  C   UNL     1      -0.604  -1.551   0.810  1.00  0.00     0.201 C 
+ATOM      4  C   UNL     1       0.916  -1.455   1.006  1.00  0.00     0.279 C 
+ATOM      5  O   UNL     1       1.544  -1.086  -0.206  1.00  0.00    -0.332 OA
+ATOM      6  C   UNL     1       1.257   0.272  -0.582  1.00  0.00     0.262 C 
+ENDROOT
+BRANCH   1   7
+ATOM      7  O   UNL     1      -0.582   1.477  -1.539  1.00  0.00    -0.375 OA
+ATOM      8  C   UNL     1      -1.834   2.140  -1.433  1.00  0.00     0.195 C 
+ENDBRANCH   1   7
+BRANCH   2   9
+ATOM      9  O   UNL     1      -2.467  -0.265   0.038  1.00  0.00    -0.387 OA
+ATOM     10  H   UNL     1      -2.944  -1.119   0.037  1.00  0.00     0.211 HD
+ENDBRANCH   2   9
+BRANCH   6  11
+ATOM     11  C   UNL     1       2.152   1.254   0.179  1.00  0.00     0.335 C 
+ATOM     12  O   UNL     1       2.824   1.003   1.169  1.00  0.00    -0.249 OA
+BRANCH  11  13
+ATOM     13  O   UNL     1       2.159   2.496  -0.340  1.00  0.00    -0.479 OA
+ATOM     14  H   UNL     1       2.789   3.001   0.216  1.00  0.00     0.296 HD
+ENDBRANCH  11  13
+ENDBRANCH   6  11
+BRANCH   3  15
+ATOM     15  O   UNL     1      -1.008  -2.883   0.431  1.00  0.00    -0.385 OA
+ATOM     16  H   UNL     1      -0.262  -3.456   0.714  1.00  0.00     0.211 HD
+ENDBRANCH   3  15
+BRANCH   4  17
+ATOM     17  O   UNL     1       1.405  -2.732   1.397  1.00  0.00    -0.366 OA
+ATOM     18  H   UNL     1       2.353  -2.586   1.566  1.00  0.00     0.213 HD
+ENDBRANCH   4  17
+TORSDOF 6

@@ -1,0 +1,43 @@
+REMARK SMILES CC(C)OC(=O)[C@H](O)[C@@H](N)CC1CCCCC1
+REMARK SMILES IDX 5 1 6 2 4 3 2 4 1 5 3 6 7 7 8 8 9 10 10 11 11 14 12 15 13 16
+REMARK SMILES IDX 17 17 14 18 16 19 15 20
+REMARK H PARENT 8 9 10 12 10 13
+ROOT
+ATOM      1  C   UNL     1      -2.350  -0.730  -0.425  1.00  0.00     0.336 C 
+ATOM      2  O   UNL     1      -2.619  -1.895  -0.682  1.00  0.00    -0.249 OA
+ENDROOT
+BRANCH   1   3
+ATOM      3  O   UNL     1      -3.269   0.276  -0.292  1.00  0.00    -0.461 OA
+BRANCH   3   4
+ATOM      4  C   UNL     1      -4.643  -0.085  -0.534  1.00  0.00     0.170 C 
+ATOM      5  C   UNL     1      -4.924  -0.045  -2.032  1.00  0.00     0.052 C 
+ATOM      6  C   UNL     1      -5.509   0.928   0.204  1.00  0.00     0.052 C 
+ENDBRANCH   3   4
+ENDBRANCH   1   3
+BRANCH   1   7
+ATOM      7  C   UNL     1      -0.941  -0.185  -0.133  1.00  0.00     0.240 C 
+BRANCH   7   8
+ATOM      8  O   UNL     1      -0.876   1.250  -0.172  1.00  0.00    -0.380 OA
+ATOM      9  H   UNL     1      -1.708   1.568   0.226  1.00  0.00     0.211 HD
+ENDBRANCH   7   8
+BRANCH   7  10
+ATOM     10  C   UNL     1       0.097  -0.779  -1.128  1.00  0.00     0.091 C 
+BRANCH  10  11
+ATOM     11  N   UNL     1       0.501   0.180  -2.178  1.00  0.00    -0.325 NA
+ATOM     12  H   UNL     1      -0.311   0.384  -2.762  1.00  0.00     0.119 HD
+ATOM     13  H   UNL     1       0.673   1.073  -1.701  1.00  0.00     0.119 HD
+ENDBRANCH  10  11
+BRANCH  10  14
+ATOM     14  C   UNL     1       1.357  -1.357  -0.436  1.00  0.00     0.025 C 
+BRANCH  14  15
+ATOM     15  C   UNL     1       2.421  -0.376   0.112  1.00  0.00    -0.010 C 
+ATOM     16  C   UNL     1       1.948   0.418   1.343  1.00  0.00     0.003 C 
+ATOM     17  C   UNL     1       3.713  -1.141   0.449  1.00  0.00     0.003 C 
+ATOM     18  C   UNL     1       3.083   0.890   2.258  1.00  0.00     0.000 C 
+ATOM     19  C   UNL     1       4.856  -0.198   0.836  1.00  0.00     0.000 C 
+ATOM     20  C   UNL     1       4.382   1.097   1.495  1.00  0.00     0.000 C 
+ENDBRANCH  14  15
+ENDBRANCH  10  14
+ENDBRANCH   7  10
+ENDBRANCH   1   7
+TORSDOF 8

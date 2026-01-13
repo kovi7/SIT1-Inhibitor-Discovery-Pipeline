@@ -1,0 +1,39 @@
+REMARK SMILES Nc1cncn1[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O
+REMARK SMILES IDX 7 1 8 2 9 3 12 4 14 5 6 6 2 7 3 8 4 9 5 10 1 11 15 14 10 16
+REMARK SMILES IDX 11 17 13 19
+REMARK H PARENT 1 12 1 13 15 15 11 18 13 20
+ROOT
+ATOM      1  C   UNL     1       0.388   0.344  -0.519  1.00  0.00     0.253 C 
+ATOM      2  O   UNL     1      -0.206   1.536   0.041  1.00  0.00    -0.347 OA
+ATOM      3  C   UNL     1      -1.637   1.481  -0.219  1.00  0.00     0.178 C 
+ATOM      4  C   UNL     1      -1.893   0.243  -1.075  1.00  0.00     0.179 C 
+ATOM      5  C   UNL     1      -0.746  -0.670  -0.692  1.00  0.00     0.195 C 
+ENDROOT
+BRANCH   1   6
+ATOM      6  N   UNL     1       1.435  -0.160   0.355  1.00  0.00    -0.288 N 
+ATOM      7  C   UNL     1       2.287  -1.204   0.072  1.00  0.00     0.125 A 
+ATOM      8  C   UNL     1       2.973  -1.423   1.248  1.00  0.00     0.157 A 
+ATOM      9  N   UNL     1       2.592  -0.527   2.213  1.00  0.00    -0.243 NA
+ATOM     10  C   UNL     1       1.673   0.222   1.646  1.00  0.00     0.203 A 
+BRANCH   7  11
+ATOM     11  N   UNL     1       2.324  -1.828  -1.132  1.00  0.00    -0.384 N 
+ATOM     12  H   UNL     1       3.081  -2.506  -1.252  1.00  0.00     0.158 HD
+ATOM     13  H   UNL     1       2.293  -1.242  -1.969  1.00  0.00     0.158 HD
+ENDBRANCH   7  11
+ENDBRANCH   1   6
+BRANCH   5  14
+ATOM     14  O   UNL     1      -0.518  -1.645  -1.711  1.00  0.00    -0.386 OA
+ATOM     15  H   UNL     1       0.301  -2.123  -1.452  1.00  0.00     0.211 HD
+ENDBRANCH   5  14
+BRANCH   3  16
+ATOM     16  C   UNL     1      -2.342   1.416   1.138  1.00  0.00     0.191 C 
+BRANCH  16  17
+ATOM     17  O   UNL     1      -2.073   2.604   1.881  1.00  0.00    -0.394 OA
+ATOM     18  H   UNL     1      -1.123   2.796   1.766  1.00  0.00     0.210 HD
+ENDBRANCH  16  17
+ENDBRANCH   3  16
+BRANCH   4  19
+ATOM     19  O   UNL     1      -1.775   0.575  -2.466  1.00  0.00    -0.387 OA
+ATOM     20  H   UNL     1      -1.609  -0.278  -2.920  1.00  0.00     0.211 HD
+ENDBRANCH   4  19
+TORSDOF 6

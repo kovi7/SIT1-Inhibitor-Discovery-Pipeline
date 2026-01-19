@@ -11,7 +11,7 @@ for batch in sorted(os.listdir(DOCKING_OUTPUT_DIR)):
     for fname in os.listdir(batch_path):
         if not fname.endswith(".pdbqt"):
             continue
-        # print(fname, OUTPUT_DIR)
+        
 
         filepath = os.path.join(batch_path, fname)
 
@@ -21,8 +21,6 @@ for batch in sorted(os.listdir(DOCKING_OUTPUT_DIR)):
                     parts = line.split()
                     score = float(parts[3])
                     break  # first pose = best score
-        if score > -10:
-            continue
 
         # parse names back out
         # OUTPUT_NAME was: ligand__receptor_i.pdbqt

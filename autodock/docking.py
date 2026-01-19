@@ -28,7 +28,7 @@ RESULTS_ROOT = "docking_results"
 
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = ["v2_outward_open_cluster_020"]
+CLUSTER_NAMES = ["8I91_one_chain"]
 
 for f in os.listdir(PROTEIN_DIR):
     if not f.lower().endswith(".pdb"):
@@ -66,9 +66,9 @@ for f in os.listdir(PROTEIN_DIR):
 
         receptor = os.path.join(PROTEIN_PDBQT_DIR, f"{name}.pdbqt")
         for batch in sorted(os.listdir(LIGAND_BATCH_ROOT)):
-            # if batch <= "batch_0043":
-            #     print(f"Skipping {batch}")
-            #     continue
+            if batch <= "batch_0165":
+                 print(f"Skipping {batch}")
+                 continue
             batch_path = os.path.join(LIGAND_BATCH_ROOT, batch)
             if not os.path.isdir(batch_path):
                 continue

@@ -28,7 +28,7 @@ RESULTS_ROOT = "docking_results"
 
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = []
+CLUSTER_NAMES = ["v1_outward_open_cluster_010", "v1_outward_open_cluster_019", "v2_inward_open_cluster_037"]
 
 for f in os.listdir(PROTEIN_DIR):
     if not f.lower().endswith(".pdb"):
@@ -116,4 +116,8 @@ exhaustiveness = {EXHAUSTIVENESS}
                     "--config", "config.txt",
                     "--out", output_path,
                 ]
-                subprocess.run(cmd, check=True)
+                try:
+                    subprocess.run(cmd, check=True)
+                except subprocess.CalledProcessError:
+                    print(f"  Ligand {ligand_name} is not valid for AutoDock Vina, skipping")
+                    continue

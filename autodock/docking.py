@@ -28,7 +28,7 @@ RESULTS_ROOT = "docking_results"
 
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = ["v1_outward_open_cluster_010", "v1_outward_open_cluster_019", "v2_inward_open_cluster_037"]
+CLUSTER_NAMES = ["v2_outward_open_cluster_020"]
 
 for f in os.listdir(PROTEIN_DIR):
     if not f.lower().endswith(".pdb"):

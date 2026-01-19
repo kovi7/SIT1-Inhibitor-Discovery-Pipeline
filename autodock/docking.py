@@ -1,7 +1,7 @@
 
 import os, json
 import subprocess
-
+import pandas as pd
 
 # STEP 0 - INSTALLATION OF AUTODOCK AND DEPENDENCIES
 # apt-get -qq install autodock-vina openbabel
@@ -25,10 +25,12 @@ POCKETS_DIR = "../pockets/res/_merged_pockets"
 
 LIGAND_BATCH_ROOT = "ligands_pdbqt"
 RESULTS_ROOT = "docking_results"
-
+FILTERED_LIGANDS_CSV = "ligand_names.csv"
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = ["8I91_one_chain"]
+CLUSTER_NAMES = ["8wby"]
+filtered_ligands = pd.read_csv(FILTERED_LIGANDS_CSV)
+filtered_ligand_names = set(filtered_ligands["ligand"].tolist())
 
 for f in os.listdir(PROTEIN_DIR):
     if not f.lower().endswith(".pdb"):
@@ -66,9 +68,9 @@ for f in os.listdir(PROTEIN_DIR):
 
         receptor = os.path.join(PROTEIN_PDBQT_DIR, f"{name}.pdbqt")
         for batch in sorted(os.listdir(LIGAND_BATCH_ROOT)):
-            if batch <= "batch_0165":
-                 print(f"Skipping {batch}")
-                 continue
+            # if batch <= "batch_0165":
+            #      print(f"Skipping {batch}")
+            #      continue
             batch_path = os.path.join(LIGAND_BATCH_ROOT, batch)
             if not os.path.isdir(batch_path):
                 continue
@@ -84,6 +86,10 @@ for f in os.listdir(PROTEIN_DIR):
                     continue
 
                 ligand_name = ligand.replace(".pdbqt", "")
+                # UNCOMMENT FOR SPECIFICITY CHECK
+                # if ligand_name not in filtered_ligand_names:
+                #     print(f"  Skipping {ligand_name} as it is not in the filtered list")
+                #     continue
                 ligand_file = os.path.join(batch_path, ligand)
 
                 output_name = f"{ligand_name}__{name}__{pocket_name}.pdbqt"

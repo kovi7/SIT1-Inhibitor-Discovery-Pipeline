@@ -1,7 +1,13 @@
 import os
 import pandas as pd
 
+SPECIFICITY = True
+
 DOCKING_OUTPUT_DIR = "docking_results"
+
+SLC19__PROTEIN_NAME = "8wby"
+SCORES_FILE = SLC19__PROTEIN_NAME + "_vina_scores.csv" if SPECIFICITY else "vina_scores.csv"
+
 rows = []
 
 for batch in sorted(os.listdir(DOCKING_OUTPUT_DIR)):
@@ -12,22 +18,22 @@ for batch in sorted(os.listdir(DOCKING_OUTPUT_DIR)):
         if not fname.endswith(".pdbqt"):
             continue
         
-
         filepath = os.path.join(batch_path, fname)
+
+        base = fname.replace(".pdbqt", "")
+        print(base)
+        ligand, receptor, pocket = base.split("__")[0], base.split("__")[1], base.split("__")[2]
+        if SPECIFICITY and not receptor == SLC19__PROTEIN_NAME:
+            continue
+        ligand = ligand.lower()
 
         with open(filepath) as f:
             for line in f:
                 if line.startswith("REMARK VINA RESULT"):
                     parts = line.split()
                     score = float(parts[3])
-                    break  # first pose = best score
+                    break  
 
-        # parse names back out
-        # OUTPUT_NAME was: ligand__receptor_i.pdbqt
-        base = fname.replace(".pdbqt", "")
-        print(base)
-        ligand, receptor, pocket = base.split("__")[0], base.split("__")[1], base.split("__")[2]
-        ligand = ligand.lower()
         rows.append({
             "ligand": ligand,
             "receptor": receptor,
@@ -37,6 +43,6 @@ for batch in sorted(os.listdir(DOCKING_OUTPUT_DIR)):
         })
 
 df = pd.DataFrame(rows)
-df.to_csv("vina_scores.csv", index=False)
+df.to_csv(SCORES_FILE, index=False)
 
-print("Saved vina_scores.csv")
+print(f"Saved {SCORES_FILE}, number of rows: {len(df)}")

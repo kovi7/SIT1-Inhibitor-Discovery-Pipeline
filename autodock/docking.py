@@ -87,9 +87,9 @@ for f in os.listdir(PROTEIN_DIR):
 
                 ligand_name = ligand.replace(".pdbqt", "")
                 # UNCOMMENT FOR SPECIFICITY CHECK
-                # if ligand_name not in filtered_ligand_names:
-                #     print(f"  Skipping {ligand_name} as it is not in the filtered list")
-                #     continue
+                if ligand_name not in filtered_ligand_names:
+                    print(f"  Skipping {ligand_name} as it is not in the filtered list")
+                    continue
                 ligand_file = os.path.join(batch_path, ligand)
 
                 output_name = f"{ligand_name}__{name}__{pocket_name}.pdbqt"

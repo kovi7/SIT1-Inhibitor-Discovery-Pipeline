@@ -1,7 +1,8 @@
 # execute from PyMOL using: run show_shperes.py
 from pymol import cmd
 
-COLOR = None
+cmd.set_color("mycolor3", [207/256, 221/256, 182/256])
+COLOR = "mycolor3"
 colors = cmd.get_color_indices()
 colors = [c[0] for c in colors if c[0] != "green" and c[0] != "black"]
 

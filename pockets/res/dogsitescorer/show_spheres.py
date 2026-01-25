@@ -2,7 +2,8 @@
 from pymol import cmd
 import re
 
-COLOR = None
+cmd.set_color("mycolor1", [40/256, 54/256, 121/256])
+COLOR = "mycolor1"
 colors = cmd.get_color_indices()
 colors = [c[0] for c in colors if c[0] != "green" and c[0] != "black"]
 colors = colors[60:]  # other script starts with 0, this with 50 to avoid same colors

@@ -22,7 +22,6 @@ def main():
     if not fasta_path.is_file():
         raise FileNotFoundError(f"FASTA file not found: {fasta_path}")
 
-    # Output directory: same folder, named after FASTA basename (without extension)
     parent_dir = fasta_path.parent
     protein_name = fasta_path.stem  # e.g. Q695T7 from Q695T7.fasta
     out_dir = parent_dir / protein_name
@@ -34,13 +33,11 @@ def main():
     print(f"num_samples : {args.num_samples}")
 
     # ---- Run BioEmu sampling via Python API ----
-    # According to the README, `sequence` can be either an amino-acid string or a path to a single-sequence FASTA file
-    # This call will populate `out_dir` with BioEmu outputs.
     print("Running BioEmu sampling...")
     bioemu_sample(
-        sequence=str(fasta_path),          # path to FASTA in our output dir
-        num_samples=args.num_samples,   # how many samples to draw
-        output_dir=str(out_dir),        # where to write BioEmu outputs
+        sequence=str(fasta_path),        
+        num_samples=args.num_samples,   
+        output_dir=str(out_dir),        
     )
     print("\nDone.")
     print("Key files in the output folder:")

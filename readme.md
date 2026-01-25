@@ -35,7 +35,6 @@ We consider 3 reference states:
 We generate conformational ensembles from sequence using BioEmu for:
 - **SLC6A20 V1**
 - **SLC6A20 V2**
-- **SLC6A19**, used as a selectivity control
 
 Ensembles are clustered (RMSD-based, GROMACS) and cluster representatives are used to build a compact receptor panel for pocket detection and docking.
 

@@ -7,6 +7,7 @@ INPUT_CSV_OTHER = "vina_scores_leq_-10.csv"
 OUTPUT_CSV = "all_vina_scores.csv"
 FILTERED_CSV = "filtered_specificity_vina_scores.csv"
 LIGAND_DIR = "ligands_pdbqt"
+COL_TO_CLEAR = "8WM3_one_chain_dogsite3_11+dogsite3_6+fpocket_5+p2rank_2"
 
 df1 = pd.read_csv(INPUT_CSV_8wby)
 df1 = df1[["ligand", "pocket", "vina_score"]]
@@ -63,5 +64,8 @@ merged_filtered = merged[
     (merged["8wby_occluded"] > -5) &
     (merged["8wby_outward_open"] > -5)
 ]
+
+merged_filtered[COL_TO_CLEAR] = ""
+    
 merged_filtered.to_csv(FILTERED_CSV, index=False)
 print(f"Saved {FILTERED_CSV} ({len(merged_filtered)} rows)")

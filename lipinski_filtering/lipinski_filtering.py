@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+"""Filter compounds using Lipinski rule of 5"""
+
 from rdkit import Chem
 from rdkit.Chem import PandasTools, Descriptors
 import pandas as pd

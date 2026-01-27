@@ -56,17 +56,20 @@ def prefilter_smiles(input_file=None, output_file='lipinski_filtered_smiles.csv'
             print(f"Error processing SMILES {smile}: {e}")
             continue
     
+    # Ensure output directory exists
+    out_dir = os.path.dirname(output_file)
+    if out_dir and not os.path.exists(out_dir):
+        os.makedirs(out_dir)
     # Save filtered SMILES to CSV
     pd.DataFrame({'SMILES': filtered_smiles}).to_csv(output_file, index=False)
     print(f"Filtered compounds saved to {output_file}")
-    
     return filtered_smiles
 
 def main():
-    
-    # Step 2: Filter compounds
-    filtered_compounds = prefilter_smiles()
-    
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    input_file = os.path.join(script_dir, '..', 'all_drugbank_compounds', 'all_drugbank_smiles.csv')
+    output_file = os.path.join(script_dir, 'lipinski_filtered_smiles.csv')
+    filtered_compounds = prefilter_smiles(input_file=input_file, output_file=output_file)
     print(f"Final count: {len(filtered_compounds)} compounds")
 
 if __name__ == "__main__":

@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+
+# ============================================
+# DrugBank Download, SMILES Extraction, Lipinski Filtering
+# ============================================
+echo "============================================"
+echo "Downloading DrugBank Open Data ZIP"
+python3 all_drugbank_compounds/extract_smiles.py
+echo "Extracted SMILES from DrugBank SDF."
+echo "Running Lipinski filtering"
+python3 lipinski_filtering/lipinski_filtering.py
+echo "Lipinski filtering complete."
+
+
 # ============================================
 # Conformations
 # ============================================

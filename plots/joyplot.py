@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-df = pd.read_csv(r"autodock\vina_scores.csv")
+df = pd.read_csv("autodock/vina_scores.csv")
 
 df["pocket_name"] = df["receptor"].astype(str) + "    " + df["pocket"].astype(str)
 

@@ -2,8 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.express as px
 
-df_20 = pd.read_csv(r"autodock\vina_scores.csv")
-df_19 = pd.read_csv(r"autodock\8wby_vina_scores.csv")
+df_20 = pd.read_csv("autodock/vina_scores.csv")
+df_19 = pd.read_csv("autodock/8wby_vina_scores.csv")
 
 df_20 = df_20.loc[df_20.groupby("ligand")["vina_score"].idxmin()]
 df_20 = df_20.reset_index(drop=True)

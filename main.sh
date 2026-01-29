@@ -32,6 +32,7 @@ echo "All conformations runs finished for SLC6A20_v1 and SLC6A20_v2."
 echo "Next steps (per protein):"
 echo "  1) Manually inspect and clean gromacs/cluster_reps/"
 echo "  2) touch gromacs/MANUAL_QC_DONE"
+read -p "Press ENTER to confirm..."
 python conformations/select_conf_for_pockets_det.py SLC6A20_v1
 python conformations/select_conf_for_pockets_det.py SLC6A20_v2
 ## output in conformations/final/

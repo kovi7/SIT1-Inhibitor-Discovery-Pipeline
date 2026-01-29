@@ -4,9 +4,9 @@ import shutil
 from pathlib import Path
 
 STATE_TAGS = {
-    "outward_open_like": "OO",
-    "occluded_like": "OCC",
-    "inward_open_like": "IN",
+    "outward_open_like": "outward_open",
+    "occluded_like": "occluded",
+    "inward_open_like": "inward_open",
 }
 OUT_DIR = "final"
 
@@ -14,8 +14,8 @@ def main():
     parser = argparse.ArgumentParser(
         description=(
             "Select cluster representatives for pocket detection directly from "
-            "gromacs/cluster_reps, after manual QC, rename them consistently "
-            "and write metadata"
+            "gromacs/cluster_reps, after manual QC, and copy them into a single "
+            "conformations/final/ folder with consistent names."
         )
     )
     parser.add_argument(
@@ -30,8 +30,10 @@ def main():
     )
     args = parser.parse_args()
 
+    isoform = args.protein.split("_")[-1]
+
+    # script is in conformations/, so root is that directory
     root = Path(__file__).resolve().parent
-    print(root)
     sys_dir = root / args.protein
     gmx_dir = sys_dir / "gromacs"
     cluster_dir = gmx_dir / "cluster_reps"
@@ -67,10 +69,11 @@ def main():
 
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    for state, tag in STATE_TAGS.items():
+    for state, label in STATE_TAGS.items():
         candidates = []
+
         for pdb_path in pdb_files:
-            cluster_name = pdb_path.stem  
+            cluster_name = pdb_path.stem 
             row = by_cluster.get(cluster_name)
             if row is None:
                 continue
@@ -81,7 +84,7 @@ def main():
                 key_rmsd = float(row["rmsd_outward_open"])
             elif state == "occluded_like":
                 key_rmsd = float(row["rmsd_occluded"])
-            else: 
+            else:  
                 key_rmsd = float(row["rmsd_inward_open"])
 
             candidates.append((key_rmsd, cluster_name, pdb_path))
@@ -93,11 +96,10 @@ def main():
         candidates.sort(key=lambda t: t[0])
 
         if args.top_n is not None and args.top_n > 0:
-            candidates = candidates[:args.top_n]
+            candidates = candidates[: args.top_n]
 
-
-        for rank, (key_rmsd, cluster_name, pdb_path) in enumerate(candidates, start=1):
-            out_name = f"{args.protein}_{tag}_{rank:03d}.pdb"
+        for _, (key_rmsd, cluster_name, pdb_path) in enumerate(candidates, start=1):
+            out_name = f"{isoform}_{label}_{cluster_name}.pdb"
             dst = out_dir / out_name
             shutil.copy2(pdb_path, dst)
 
@@ -105,6 +107,7 @@ def main():
             f"{args.protein}: selected {len(candidates)} structures for state {state} "
             f"-> {out_dir}"
         )
+
 
 if __name__ == "__main__":
     main()

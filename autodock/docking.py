@@ -28,7 +28,7 @@ RESULTS_ROOT = "docking_results"
 FILTERED_LIGANDS_CSV = "ligand_names.csv"
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = ["8wby"]
+CLUSTER_NAMES = []
 filtered_ligands = pd.read_csv(FILTERED_LIGANDS_CSV)
 filtered_ligand_names = set(filtered_ligands["ligand"].tolist())
 
@@ -37,7 +37,7 @@ for f in os.listdir(PROTEIN_DIR):
         continue
 
     name = os.path.splitext(f)[0]
-    if name not in CLUSTER_NAMES:
+    if len(CLUSTER_NAMES) > 0 and name not in CLUSTER_NAMES:
         continue
 
     input_path = os.path.join(PROTEIN_DIR, f)

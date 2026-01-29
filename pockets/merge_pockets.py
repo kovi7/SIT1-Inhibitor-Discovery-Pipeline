@@ -8,6 +8,8 @@ from collections import Counter
 from dataclasses import dataclass, asdict
 import json
 
+PDB_FILES_PATH = "conformations/final"
+MERGED_POCKETS = "pockets/res/_merged_pockets/"
 
 @dataclass
 class Pocket:
@@ -79,7 +81,7 @@ def pdb_bbox_and_avg(pdb_path, residue_ids):
     return mins, maxs, avg
 
 
-def get_dogsite3_pockets(confirmation_name):
+def get_dogsite3_pockets(folder_path):
     def get_pocket(file):
         pocket_id = None
         with open(file) as f:
@@ -92,7 +94,7 @@ def get_dogsite3_pockets(confirmation_name):
         mins, maxs, avg = pdb_bbox_and_avg(file, None)
         return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
-    pdb_files = list(Path("res/dogsite3/dogsite3_" + confirmation_name + "/residues").glob("*.pdb"))
+    pdb_files = list(Path(folder_path).glob("*.pdb"))
     pockets = []
     for pdb_file in pdb_files:
         pocket = get_pocket(pdb_file)
@@ -100,14 +102,14 @@ def get_dogsite3_pockets(confirmation_name):
     return pockets
     
 
-def get_fpocket_pockets(confirmation_name):
+def get_fpocket_pockets(folder_path):
     def get_pocket(file):
         pocket_id = file.stem[6:-4]
         pocket_label = "fpocket_" + pocket_id
         mins, maxs, avg = pdb_bbox_and_avg(file, None)
         return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
-    pdb_files = list(Path("res/fpocket/" + confirmation_name + "_out/pockets").glob("*.pdb"))
+    pdb_files = list(Path(folder_path).glob("*.pdb"))
     pockets = []
     for pdb_file in pdb_files:
         pocket = get_pocket(pdb_file)
@@ -115,20 +117,14 @@ def get_fpocket_pockets(confirmation_name):
     return pockets
 
 
-def get_p2rank_pockets(confirmation_name):
+def get_p2rank_pockets(predictions_file, pdb_file):
     def get_matching_column_name(df, name):
         for c in df.columns:
             if name in c:
                 return c
         return None
     pockets = []
-    predictions_file = "res/p2rank/predict_" + confirmation_name + "/" + confirmation_name + ".pdb_predictions.csv"
-    residues_file = "res/p2rank/predict_" + confirmation_name + "/" + confirmation_name + ".pdb_residues.csv"
-    pdb_file = "res/p2rank/predict_" + confirmation_name + "/visualizations/data/" + confirmation_name + ".pdb"
     df_pred = pd.read_csv(predictions_file)
-    # df_residues = pd.read_csv(residues_file, skipinitialspace=True)
-    # df_residues.columns = df_residues.columns.str.strip()
-    # df_residues = df_residues.applymap(lambda x: x.strip() if isinstance(x, str) else x)
     for idx, row in df_pred.iterrows():
         # center_x = row[get_matching_column_name(df_pred, "center_x")]
         # center_y = row[get_matching_column_name(df_pred, "center_y")]
@@ -144,15 +140,24 @@ def get_p2rank_pockets(confirmation_name):
     return pockets
 
 
-pdb_files = list(Path("res").glob("*.pdb"))
+pdb_files = list(Path(PDB_FILES_PATH).glob("*.pdb"))
 
 for pdb_file in pdb_files:
     pdb_file_name = pdb_file.stem
-
+    dogsite3_folder_path = "pockets/res/dogsite3/dogsite3_" + pdb_file_name + "/residues"
+    fpocket_folder_path = "pockets/res/fpocket/" + pdb_file_name + "_out/pockets"
+    p2rank_predictions_file = "pockets/res/p2rank/predict_" + pdb_file_name + "/" + pdb_file_name + ".pdb_predictions.csv"
+    p2rank_pdb_file = "pockets/res/p2rank/predict_" + pdb_file_name + "/visualizations/data/" + pdb_file_name + ".pdb"
+    
+    paths_to_check = [dogsite3_folder_path, fpocket_folder_path, p2rank_predictions_file, p2rank_pdb_file]
+    if not all(Path(p).exists() for p in paths_to_check):
+        print(f"Skipping {pdb_file_name}: Missing required files")
+        continue
+    
     pockets = []
-    pockets += get_dogsite3_pockets(pdb_file_name)
-    pockets += get_fpocket_pockets(pdb_file_name)
-    pockets += get_p2rank_pockets(pdb_file_name)
+    pockets += get_dogsite3_pockets(dogsite3_folder_path)
+    pockets += get_fpocket_pockets(fpocket_folder_path)
+    pockets += get_p2rank_pockets(p2rank_predictions_file, p2rank_pdb_file)
     pocket_labels = [p.label for p in pockets]
     pocket_centers = [p.center for p in pockets]
 
@@ -174,21 +179,29 @@ for pdb_file in pdb_files:
     })
 
     most_common_keys = get_most_common_keys(counter)
-    # df_filtered = df[df["label"].isin(most_common_keys)]
-    # print(df_filtered)
 
     merged_pockets = []
     for common_key in most_common_keys:
         df_filtered = df[df["cluster_label"] == common_key]
+        
+        # Check if pocket_label contains at least one from each method
+        labels = df_filtered["pocket_label"].tolist()
+        has_dogsite3 = any(label.startswith("dogsite3_") for label in labels)
+        has_fpocket = any(label.startswith("fpocket_") for label in labels)
+        has_p2rank = any(label.startswith("p2rank_") for label in labels)
+        
+        if not (has_dogsite3 and has_fpocket and has_p2rank):
+            continue
+        
         pocket_labels = df_filtered["pocket_label"].tolist()
         merged_pockets.append(merge_many_pockets(
             [p for p in pockets if p.label in pocket_labels]
         ))
 
-    print(len(merged_pockets))
-
-    with open("res/_merged_pockets/" + pdb_file_name + ".json", "w") as f:
+    with open(MERGED_POCKETS + pdb_file_name + ".json", "w") as f:
         json.dump([asdict(p) for p in merged_pockets], f,
             default=lambda o: o.tolist() if isinstance(o, np.ndarray) else o,
             indent=4,
         )
+
+print(f"Finished merging pockets for {len(pdb_files)} PDB files.")

@@ -1,6 +1,8 @@
 # SLC6A20 (SIT1) inhibitor identification project
 
-This repository contains a fully automated structure-based virtual screening pipeline to identify putative inhibitors of the amino acid transporter SLC6A20 (SIT1). The workflow integrates multiple protein conformations (occluded, inward-open, and outward-open), ensemble generation from sequence, consensus pocket detection, and large-scale molecular docking. A key focus is selectivity, achieved by parallel screening against the close homolog SLC6A19 (B0AT1) to deprioritize non-specific binders. The pipeline was applied to a curated DrugBank-derived compound set and identifies chemically diverse, high-affinity, and selective SLC6A20 inhibitor candidates.
+This repository contains a fully automated structure-based virtual screening pipeline to identify putative inhibitors of the amino acid transporter SLC6A20 (SIT1). The workflow integrates multiple protein conformations (occluded, inward-open, and outward-open), ensemble generation from sequence, consensus pocket detection, and large-scale molecular docking. A key focus is selectivity, achieved by parallel screening against the close homolog SLC6A19 (B0AT1) to deprioritize non-specific binders. The pipeline was applied to a curated DrugBank-derived compound set and identifies chemically diverse, high-affinity, and selective SLC6A20 inhibitor candidates. 
+
+The individual steps of the workflow can be executed independently or run together in a fully automated manner via `main.sh`. In the latter case, a small number of manual steps are required, mainly for quality control and visual inspection.
 
 For more details check out our paper `paper.pdf`. 
 

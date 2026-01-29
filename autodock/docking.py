@@ -3,11 +3,8 @@ import os, json
 import subprocess
 import pandas as pd
 
-# STEP 0 - INSTALLATION OF AUTODOCK AND DEPENDENCIES
+# Make sure the required tools are installed
 # apt-get -qq install autodock-vina openbabel
-
-# pip install -q rdkit meeko py3Dmol gemmi Bio pandas
-# unzip ligands_pdbqt.zip -d /ligands_pdbqt
 
 # --- INPUTS ---
 OUTPUT_NAME = "autodock/docking_result"

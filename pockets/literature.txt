@@ -1,8 +1,0 @@
-### DoGSiteScorer
-DoGSiteScorer is a grid-based method that uses a Difference of Gaussian filter to detect potential binding pockets[1] - solely based on the 3D structure of the protein - and splits them into subpockets. Global properties, describing the size, shape and chemical features of the predicted (sub)pockets are calculated. Per default, a simple druggability score is provided for each (sub)pocket, based on a linear combination of the three descriptors describing volume, hydrophobicity and enclosure. Furthermore, a subset of meaningful descriptors is incorporated in a support vector machine (libsvm) to predict the (sub)pocket druggability score (values are between zero and one). The higher the score the more druggable the pocket is estimated to be.[2]
-
-1. Volkamer, A.; Griewel, A.; Grombacher, T.; Rarey, M., Analyzing the topology of active sites: on the prediction of pockets and subpockets. J Chem Inf Model 2010, 50 (11), 2041-52. DOI: https://doi.org/10.1021/ci100241y
-2. Volkamer, A.; Kuhn, D.; Grombacher, T.; Rippmann, F.; Rarey, M., Combining global and local measures for structure-based druggability predictions. J Chem Inf Model 2012, 52 (2), 360-72. DOI: https://doi.org/10.1021/ci200454v
-
-###
-

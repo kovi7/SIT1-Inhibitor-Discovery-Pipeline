@@ -146,7 +146,7 @@ python end
 
 run ../../show_spheres.py
 run ../../../fpocket/show_spheres.py
-run ../../../dogsitescorer/show_spheres.py
+run ../../../dogsite3/show_spheres.py
 
 deselect
 orient

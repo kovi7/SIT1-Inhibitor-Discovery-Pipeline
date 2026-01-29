@@ -92,7 +92,7 @@ def get_dogsite3_pockets(confirmation_name):
         mins, maxs, avg = pdb_bbox_and_avg(file, None)
         return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
-    pdb_files = list(Path("res\\dogsite3\\dogsite3_" + confirmation_name + "\\residues").glob("*.pdb"))
+    pdb_files = list(Path("res/dogsite3/dogsite3_" + confirmation_name + "/residues").glob("*.pdb"))
     pockets = []
     for pdb_file in pdb_files:
         pocket = get_pocket(pdb_file)
@@ -107,7 +107,7 @@ def get_fpocket_pockets(confirmation_name):
         mins, maxs, avg = pdb_bbox_and_avg(file, None)
         return Pocket(id=pocket_id, label=pocket_label, center=avg, min=mins, max=maxs)
     
-    pdb_files = list(Path("res\\fpocket\\" + confirmation_name + "_out\\pockets").glob("*.pdb"))
+    pdb_files = list(Path("res/fpocket/" + confirmation_name + "_out/pockets").glob("*.pdb"))
     pockets = []
     for pdb_file in pdb_files:
         pocket = get_pocket(pdb_file)
@@ -122,9 +122,9 @@ def get_p2rank_pockets(confirmation_name):
                 return c
         return None
     pockets = []
-    predictions_file = "res\\p2rank\\predict_" + confirmation_name + "\\" + confirmation_name + ".pdb_predictions.csv"
-    residues_file = "res\\p2rank\\predict_" + confirmation_name + "\\" + confirmation_name + ".pdb_residues.csv"
-    pdb_file = "res\\p2rank\\predict_" + confirmation_name + "\\visualizations\\data\\" + confirmation_name + ".pdb"
+    predictions_file = "res/p2rank/predict_" + confirmation_name + "/" + confirmation_name + ".pdb_predictions.csv"
+    residues_file = "res/p2rank/predict_" + confirmation_name + "/" + confirmation_name + ".pdb_residues.csv"
+    pdb_file = "res/p2rank/predict_" + confirmation_name + "/visualizations/data/" + confirmation_name + ".pdb"
     df_pred = pd.read_csv(predictions_file)
     # df_residues = pd.read_csv(residues_file, skipinitialspace=True)
     # df_residues.columns = df_residues.columns.str.strip()
@@ -187,7 +187,7 @@ for pdb_file in pdb_files:
 
     print(len(merged_pockets))
 
-    with open("res\\_merged_pockets\\" + pdb_file_name + ".json", "w") as f:
+    with open("res/_merged_pockets/" + pdb_file_name + ".json", "w") as f:
         json.dump([asdict(p) for p in merged_pockets], f,
             default=lambda o: o.tolist() if isinstance(o, np.ndarray) else o,
             indent=4,

@@ -4,10 +4,11 @@ import shutil
 from pathlib import Path
 
 STATE_TAGS = {
-    "outward_open_like": ("OO", "outward_open"),
-    "occluded_like": ("OCC", "occluded"),
-    "inward_open_like": ("IN", "inward_open"),
+    "outward_open_like": "OO",
+    "occluded_like": "OCC",
+    "inward_open_like": "IN",
 }
+OUT_DIR = "final"
 
 def main():
     parser = argparse.ArgumentParser(
@@ -22,11 +23,6 @@ def main():
         help="Protein system name, e.g. SLC6A20_v1 or SLC6A20_v2",
     )
     parser.add_argument(
-        "--root",
-        default=".",
-        help="Root directory that contains the protein folder (default: current directory)",
-    )
-    parser.add_argument(
         "--top-n",
         type=int,
         default=3,
@@ -34,12 +30,14 @@ def main():
     )
     args = parser.parse_args()
 
-    root = Path(args.root).expanduser().resolve()
+    root = Path(__file__).resolve().parent
+    print(root)
     sys_dir = root / args.protein
     gmx_dir = sys_dir / "gromacs"
     cluster_dir = gmx_dir / "cluster_reps"
     csv_path = sys_dir / "cluster_rmsd_states.csv"
     qc_flag = gmx_dir / "MANUAL_QC_DONE"
+    out_dir = root / OUT_DIR
 
     if not csv_path.is_file():
         raise SystemExit(f"ERROR: RMSD CSV not found: {csv_path}")
@@ -67,7 +65,9 @@ def main():
 
     by_cluster = {row["cluster"]: row for row in rows}
 
-    for state, (tag, folder_name) in STATE_TAGS.items():
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    for state, tag in STATE_TAGS.items():
         candidates = []
         for pdb_path in pdb_files:
             cluster_name = pdb_path.stem  
@@ -84,7 +84,7 @@ def main():
             else: 
                 key_rmsd = float(row["rmsd_inward_open"])
 
-            candidates.append((key_rmsd, cluster_name, pdb_path, row))
+            candidates.append((key_rmsd, cluster_name, pdb_path))
 
         if not candidates:
             print(f"{args.protein}: no candidates found for state {state}, skipping.")
@@ -95,11 +95,9 @@ def main():
         if args.top_n is not None and args.top_n > 0:
             candidates = candidates[:args.top_n]
 
-        out_dir = sys_dir / "pocket_conformations" / folder_name
-        out_dir.mkdir(parents=True, exist_ok=True)
 
-        for rank, (key_rmsd, cluster_name, pdb_path, row) in enumerate(candidates, start=1):
-            out_name = f"{args.protein}_{tag}_{rank:02d}.pdb"
+        for rank, (key_rmsd, cluster_name, pdb_path) in enumerate(candidates, start=1):
+            out_name = f"{args.protein}_{tag}_{rank:03d}.pdb"
             dst = out_dir / out_name
             shutil.copy2(pdb_path, dst)
 

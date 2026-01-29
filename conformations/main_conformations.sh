@@ -106,5 +106,5 @@ echo "       touch ${SYS_DIR}/gromacs/MANUAL_QC_DONE"
 echo
 echo "3) Only after that, prepare pocket inputs with:"
 echo "       cd \"${ROOT_DIR}\""
-echo "       python select_pocket_conformations.py ${PROT}"
+echo "       python select_conf_for_pockets_det.py ${PROT}"
 echo "==============================================================="

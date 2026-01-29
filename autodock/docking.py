@@ -10,8 +10,8 @@ import pandas as pd
 # unzip ligands_pdbqt.zip -d /ligands_pdbqt
 
 # --- INPUTS ---
-OUTPUT_NAME = "docking_result"
-CENTERS_FILE = "centers.csv"
+OUTPUT_NAME = "autodock/docking_result"
+CENTERS_FILE = "autodock/centers.csv"
 
 # --- GRID BOX ---
 
@@ -19,16 +19,16 @@ EXHAUSTIVENESS = 8
 
 
 # --- STEP B: PREPARE RECEPTOR (PDB -> PDBQT) ---
-PROTEIN_DIR = "../pockets/res"
-PROTEIN_PDBQT_DIR = "receptors"
-POCKETS_DIR = "../pockets/res/_merged_pockets"
+PROTEIN_DIR = "conformations/final"
+PROTEIN_PDBQT_DIR = "autodock/receptors"
+POCKETS_DIR = "pockets/res/_merged_pockets"
 
-LIGAND_BATCH_ROOT = "ligands_pdbqt"
-RESULTS_ROOT = "docking_results"
-FILTERED_LIGANDS_CSV = "ligand_names.csv"
+LIGAND_BATCH_ROOT = "autodock/ligands_pdbqt"
+RESULTS_ROOT = "autodock/docking_results"
+FILTERED_LIGANDS_CSV = "autodock/ligand_names.csv"
 # centers = pd.read_csv(CENTERS_FILE)
 
-CLUSTER_NAMES = []
+CLUSTER_NAMES = ["v1_outward_open_cluster_001"]
 filtered_ligands = pd.read_csv(FILTERED_LIGANDS_CSV)
 filtered_ligand_names = set(filtered_ligands["ligand"].tolist())
 
@@ -65,6 +65,9 @@ for f in os.listdir(PROTEIN_DIR):
         size_y = max_y - min_y
         size_z = max_z - min_z
 
+        if size_x * size_y * size_z > 27000:
+            print(f"  Skipping pocket {pocket_name} as it is bigger than 27000 Å³ ({size_x * size_y * size_z} Å³)")
+            continue
 
         receptor = os.path.join(PROTEIN_PDBQT_DIR, f"{name}.pdbqt")
         for batch in sorted(os.listdir(LIGAND_BATCH_ROOT)):

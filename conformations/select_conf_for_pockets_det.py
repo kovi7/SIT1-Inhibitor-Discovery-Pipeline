@@ -4,27 +4,23 @@ import shutil
 from pathlib import Path
 
 STATE_TAGS = {
-    "outward_open_like": ("OO", "outward_open"),
-    "occluded_like": ("OCC", "occluded"),
-    "inward_open_like": ("IN", "inward_open"),
+    "outward_open_like": "outward_open",
+    "occluded_like": "occluded",
+    "inward_open_like": "inward_open",
 }
+OUT_DIR = "final"
 
 def main():
     parser = argparse.ArgumentParser(
         description=(
             "Select cluster representatives for pocket detection directly from "
-            "gromacs/cluster_reps, after manual QC, rename them consistently "
-            "and write metadata"
+            "gromacs/cluster_reps, after manual QC, and copy them into a single "
+            "conformations/final/ folder with consistent names."
         )
     )
     parser.add_argument(
         "protein",
         help="Protein system name, e.g. SLC6A20_v1 or SLC6A20_v2",
-    )
-    parser.add_argument(
-        "--root",
-        default=".",
-        help="Root directory that contains the protein folder (default: current directory)",
     )
     parser.add_argument(
         "--top-n",
@@ -34,12 +30,16 @@ def main():
     )
     args = parser.parse_args()
 
-    root = Path(args.root).expanduser().resolve()
+    isoform = args.protein.split("_")[-1]
+
+    # script is in conformations/, so root is that directory
+    root = Path(__file__).resolve().parent
     sys_dir = root / args.protein
     gmx_dir = sys_dir / "gromacs"
     cluster_dir = gmx_dir / "cluster_reps"
     csv_path = sys_dir / "cluster_rmsd_states.csv"
     qc_flag = gmx_dir / "MANUAL_QC_DONE"
+    out_dir = root / OUT_DIR
 
     if not csv_path.is_file():
         raise SystemExit(f"ERROR: RMSD CSV not found: {csv_path}")
@@ -67,10 +67,13 @@ def main():
 
     by_cluster = {row["cluster"]: row for row in rows}
 
-    for state, (tag, folder_name) in STATE_TAGS.items():
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    for state, label in STATE_TAGS.items():
         candidates = []
+
         for pdb_path in pdb_files:
-            cluster_name = pdb_path.stem  
+            cluster_name = pdb_path.stem 
             row = by_cluster.get(cluster_name)
             if row is None:
                 continue
@@ -81,10 +84,10 @@ def main():
                 key_rmsd = float(row["rmsd_outward_open"])
             elif state == "occluded_like":
                 key_rmsd = float(row["rmsd_occluded"])
-            else: 
+            else:  
                 key_rmsd = float(row["rmsd_inward_open"])
 
-            candidates.append((key_rmsd, cluster_name, pdb_path, row))
+            candidates.append((key_rmsd, cluster_name, pdb_path))
 
         if not candidates:
             print(f"{args.protein}: no candidates found for state {state}, skipping.")
@@ -93,13 +96,10 @@ def main():
         candidates.sort(key=lambda t: t[0])
 
         if args.top_n is not None and args.top_n > 0:
-            candidates = candidates[:args.top_n]
+            candidates = candidates[: args.top_n]
 
-        out_dir = sys_dir / "pocket_conformations" / folder_name
-        out_dir.mkdir(parents=True, exist_ok=True)
-
-        for rank, (key_rmsd, cluster_name, pdb_path, row) in enumerate(candidates, start=1):
-            out_name = f"{args.protein}_{tag}_{rank:02d}.pdb"
+        for _, (key_rmsd, cluster_name, pdb_path) in enumerate(candidates, start=1):
+            out_name = f"{isoform}_{label}_{cluster_name}.pdb"
             dst = out_dir / out_name
             shutil.copy2(pdb_path, dst)
 
@@ -107,6 +107,7 @@ def main():
             f"{args.protein}: selected {len(candidates)} structures for state {state} "
             f"-> {out_dir}"
         )
+
 
 if __name__ == "__main__":
     main()

@@ -36,20 +36,16 @@ We generate conformational ensembles from sequence using BioEmu for:
 - **SLC6A20 V1**
 - **SLC6A20 V2**
 
-Ensembles are clustered (RMSD-based, GROMACS) and cluster representatives are used to build a compact receptor panel for pocket detection and docking.
-
-# <TODO>
-
-
 ## Pipeline workflow 
 1) **Compound preparation**
    - retrieve DrugBank set
    - standardize and filter (Lipinski)
    - chemical clustering for diversity reduction (RDKit fingerprints, Tanimoto, Butina)
 2) **Receptor preparation**
-   - prepare reference structures (8I91, 8WM3, SIT1_Model_OO)
-   - generate BioEmu ensembles for SLC6A20 V1, SLC6A20 V2, SLC6A19
-   - RMSD clustering and selection of representatives
+   - retrieve reference structures (8I91, 8WM3, SIT1_Model_OO)
+   - generate BioEmu ensembles for SLC6A20 V1, SLC6A20 V2
+   - perform RMSD-based clustering and classification of the ensembles
+   - select a small panel of representative conformations for pocket detection and docking
 3) **Pocket definition**
    - orthosteric pocket definition from ligand-centric residues (Proline, Tiagabine)
    - candidate allosteric pockets from outward-open receptors and pocket tools
@@ -69,7 +65,7 @@ Input -> Prepare compounds -> Prepare receptors -> Define pockets -> Dock -> Agg
 Requirements (edit to match your stack):
 - Python >= 3.10
 - One environment manager: uv or conda
-- Docking backend: AutoDock Vina or Glide or other (state which one)
+- Docking backend: AutoDock Vina
 - Optional: PyMOL for structure inspection and pocket validation
 
 Recommended:
@@ -90,13 +86,12 @@ Minimal end-to-end run on example data:
 1) Setup environment
 2) Download or place required structures into data/structures/
 3) Run the pipeline
-   - snakemake --cores 4
-   - or python -m <package> run --config config/config.yaml
+   - ./main.sh
 4) Inspect outputs in results/
 
 ## Configuration
 All parameters are controlled via:
-- config/config.yaml
+??
 
 Key config blocks (examples):
 - target structures and ligands
@@ -108,24 +103,15 @@ Key config blocks (examples):
 ## Inputs and outputs
 
 ### Inputs
-- Target structure(s): PDB for 8I91 and or 8WM3, outward-open model if used
-- Homolog set: sequences and or structures of SLC6 family members
-- Compound library: SDF or SMILES, plus optional known ligands for benchmarking
+- Target structures: PDB for 8I91 and or 8WM3, SIT1_Model_OO
+- Sequences: fasta for SLC6A20_v1 and SLC6A20_v2
+- Homolog set: structures of SLC19
+- Compound library: SMILES .csv file, plus optional known ligands for benchmarking
 
 ### Outputs
-- results/pockets/
-  - pocket_residues.csv
-  - pocket_visualization.pse (optional)
-- results/specificity/
-  - residue_specificity_scores.csv
-  - alignment_summary.tsv
-- results/screening/
-  - docking_poses/
-  - docking_scores.csv
-  - ranked_candidates.csv
 - results/final/
   - top10_candidates.md
-  - summary_figures/ (optional)
+  - summary_figures/
  
 ---
 
@@ -145,6 +131,24 @@ Key config blocks (examples):
 Outputs:
 - filtered compound set
 - cluster assignments and chosen representatives
+
+---
+
+### Conformation module (SLC6A20_v1 and SLC6A20_v2)
+
+The conformational part of the pipeline is implemented in the `conformations/` folder and currently covers the two SIT1 isoforms SLC6A20_v1 and SLC6A20_v2
+
+Scripts:
+- `run_bioemu.py`  
+  Optional GPU step. Given a FASTA file `SLC6A20_vX.fasta`, it runs BioEmu and writes `sequence.fasta`, `topology.pdb` and `samples.xtc` into `conformations/SLC6A20_vX/`  
+- `run_clustering.sh`  
+  Takes a directory with `topology.pdb` and `samples.xtc`, runs GROMOS clustering in GROMACS on Cα atoms, and splits the cluster centres into individual PDB files in `gromacs/cluster_reps/`   
+- `classify.py`  
+  A PyMOL script that compares each `cluster_*.pdb` representative to three reference structures (8I91, 8WM3, SIT1_Model_OO) and assigns it as occluded-like, inward-open-like or outward-open-like. Results are saved in `cluster_rmsd_states.csv` per system
+- `main_conformations.sh`  
+  Driver script for a single isoform (`SLC6A20_v1` or `SLC6A20_v2`). Optionally runs BioEmu (`--with-bioemu`), then clustering (`run_clustering.sh`), then RMSD classification (`classify.py`). It stops after this step and instructs the user to perform manual QC in PyMOL and to create `gromacs/MANUAL_QC_DONE` once bad conformations have been deleted   
+- `select_conf_for_pockets_det.py`  
+  Post-QC selection. For a given isoform, it reads `cluster_rmsd_states.csv`, uses the PyMOL-assigned state labels and RMSDs to pick the top-N outward-open-like, occluded-like and inward-open-like clusters, and copies the corresponding `cluster_*.pdb` files into `conformations/final/`. Final filenames follow the pattern `vX_state_cluster_YYY.pdb`, for example `v1_outward_open_cluster_010.pdb`  
 
 ---
 
@@ -222,27 +226,20 @@ Common issues:
 - protonation state mismatches for ligands
 
 ## References
-List:
-- key structures used (PDB IDs)
-- core papers on SLC6A20 and SLC6A19 comparison
-- docking and screening tools
-- datasets
-  
-Key inputs:
-- PDB structures: 8I91, 8WM3
-- outward-open model: SIT1_Model_OO
-- compound source: DrugBank
-
 Course:
 * https://meet-eu-25-26.github.io/
 * repository, https://github.com/meet-eu-25-26/
 
 Core tools:
 * RDKit, https://www.rdkit.org/
+* BioEmu, https://github.com/microsoft/bioemu
+* PYMOL, https://pymol.org/
 * GROMACS, https://www.gromacs.org/
-* AutoDock, https://autodock.scripps.edu/
 * fpocket, https://github.com/Discngine/fpocket
 * p2rank, https://github.com/rdk/p2rank
+* DoGSiteScorer, https://proteins.plus/help/dogsite
+* AutoDock Vina, https://github.com/ccsb-scripps/AutoDock-Vina
+
 
 ## Acknowledgments
 - MEET-EU 2025-26 instructors and supervisors

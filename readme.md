@@ -2,6 +2,8 @@
 
 This repository contains a fully automated structure-based virtual screening pipeline to identify putative inhibitors of the amino acid transporter SLC6A20 (SIT1). The workflow integrates multiple protein conformations (occluded, inward-open, and outward-open), ensemble generation from sequence, consensus pocket detection, and large-scale molecular docking. A key focus is selectivity, achieved by parallel screening against the close homolog SLC6A19 (B0AT1) to deprioritize non-specific binders. The pipeline was applied to a curated DrugBank-derived compound set and identifies chemically diverse, high-affinity, and selective SLC6A20 inhibitor candidates.
 
+For more details check out our paper `paper.pdf`. 
+
 Course: **MEET-EU 2025-26**
 
 
@@ -18,14 +20,14 @@ Course: **MEET-EU 2025-26**
 
 The following external tools are required or optional, depending on the workflow:
 
-| Tool          | Purpose                                        | Installation                                                       |
-| ------------- | ---------------------------------------------- | ------------------------------------------------------------------ |
-| PyMOL         | Visual inspection of pockets and conformations | [https://pymol.org/](https://pymol.org/)                           |
-| GROMACS       | Molecular dynamics simulations                 | [https://www.gromacs.org/](https://www.gromacs.org/)               |
-| fpocket       | Pocket detection                               | `sudo apt install fpocket` (Debian/Ubuntu)                         |
-| p2rank        | Pocket prediction                              | Download the release archive and extract it locally                |
-| DoGSiteScorer | Pocket prediction (web-based)                  | Use the browser tool and upload results to `pockets/res/dogsite3/` |
-| AutoDock Vina | Molecular docking                              | `apt-get -qq install autodock-vina openbabel`                      |
+| Tool          | Purpose                                            | Installation                                                                                                       |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| GROMACS       | Molecular dynamics simulations                     | [https://www.gromacs.org/](https://www.gromacs.org/)                                                               |
+| fpocket       | Pocket detection                                   | `sudo apt install fpocket` (Debian/Ubuntu)                                                                         |
+| p2rank        | Pocket detection                                   | Download the release archive and extract it locally                                                                |
+| DoGSiteScorer | Pocket detection (web-based tool)                  | Use the [browser tool](https://proteins.plus/) with default settings and upload results to `pockets/res/dogsite3/` |
+| AutoDock Vina | Molecular docking                                  | `apt-get -qq install autodock-vina openbabel`                                                                      |
+| (PyMOL)       | For visual inspection of pockets and conformations | [https://pymol.org/](https://pymol.org/)                                                                           |
 
 ## Compounds
 
@@ -47,10 +49,6 @@ All compounds were docked into the consensus pockets using AutoDock Vina. High-a
 Course:
 * https://meet-eu-25-26.github.io/
 * repository, https://github.com/meet-eu-25-26/
-
-## Acknowledgments
-- MEET-EU 2025-26 instructors and supervisors
-- Shared course material repository contributors
 
 ## Authors
 - Tobias Zillmann ([@tobitoast4](https://github.com/tobitoast4))

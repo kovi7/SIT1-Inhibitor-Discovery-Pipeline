@@ -47,3 +47,35 @@ echo "Manually add all pocket predictions from DoGSite3"
 read -p "Press ENTER to confirm..."
 
 python3 pockets/merge_pockets.py
+
+# ============================================
+# Docking
+# ============================================
+echo "============================================"
+echo "Starting AutoDock Vina Docking Pipeline"
+echo "============================================"
+
+echo "Step 1: Preparing ligands (SMILES → PDBQT)..."
+python3 autodock/prepare_ligands.py
+
+echo ""
+echo "Step 2: Preparing receptors (PDB → PDBQT)..."
+python3 autodock/file_conversion.py
+
+echo ""
+echo "Step 3: Running AutoDock Vina docking..."
+echo "This may take a long time depending on the number of ligands and receptors."
+python3 autodock/docking.py
+
+echo ""
+echo "Step 4: Summarizing docking results..."
+python3 autodock/summarize_docking.py
+
+echo ""
+echo "============================================"
+echo "Docking pipeline complete!"
+echo "Results saved in autodock/docking_results/"
+echo "Summary saved in autodock/vina_scores.csv"
+echo "============================================"
+
+

@@ -28,7 +28,8 @@ The following external tools are required or optional, depending on the workflow
 | fpocket       | Pocket detection                                   | `sudo apt install fpocket` (Debian/Ubuntu)                                                                         |
 | p2rank        | Pocket detection                                   | Download the release archive and extract it locally                                                                |
 | DoGSiteScorer | Pocket detection (web-based tool)                  | Use the [browser tool](https://proteins.plus/) with default settings and upload results to `pockets/res/dogsite3/` |
-| AutoDock Vina | Molecular docking                                  | `apt-get -qq install autodock-vina openbabel`                                                                      |
+| AutoDock Vina | Molecular docking                                  | `apt-get -qq install autodock-vina`                                                                                |
+| Openbabel     | Convert files for molecular docking                | `apt-get -qq install openbabel`                                                                                    |
 | (PyMOL)       | For visual inspection of pockets and conformations | [https://pymol.org/](https://pymol.org/)                                                                           |
 
 ## Compounds

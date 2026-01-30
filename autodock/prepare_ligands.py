@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Prepare ligands from SMILES strings to PDBQT format for AutoDock Vina.
-Converts filtered SMILES from Lipinski filtering into batched PDBQT files.
+Converts SMILES into batched PDBQT files.
 """
 
 import os
@@ -11,14 +11,14 @@ from rdkit.Chem import AllChem
 from meeko import MoleculePreparation
 
 # Input/Output paths
-LIGANDS_CSV = "lipinski_filtering/lipinski_filtered_smiles.csv"
+LIGANDS_CSV = "clustering/cluster_representatives.csv"
 LIGAND_OUTPUT_DIR = "autodock/ligands_pdbqt"
 BATCH_SIZE = 50  
 
 def prepare_ligands():
     """Convert SMILES to PDBQT format in batches."""
     
-    # Load filtered SMILES
+    # Load SMILES
     df = pd.read_csv(LIGANDS_CSV)
     N_LIGANDS = len(df)
     print(f"Loaded {N_LIGANDS} ligands from {LIGANDS_CSV}")

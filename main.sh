@@ -13,6 +13,20 @@ echo "Running Lipinski filtering"
 python3 lipinski_filtering/lipinski_filtering.py
 echo "Lipinski filtering complete."
 
+# ===========================================
+# Ligand Clustering
+# ===========================================
+echo "============================================"
+echo "Starting ligand clustering..."
+echo "============================================"
+if python3 clustering/compound_clustering.py; then
+    echo "Ligand clustering complete."
+else
+    echo "WARNING: Ligand clustering failed (possibly out of memory)."
+    echo "Continuing with saved cluster_representatives.csv"
+fi
+
+
 
 # ============================================
 # Conformations

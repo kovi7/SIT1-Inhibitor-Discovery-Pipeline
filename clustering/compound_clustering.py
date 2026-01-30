@@ -2,6 +2,7 @@ import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import rdFingerprintGenerator, DataStructs
 from rdkit.ML.Cluster import Butina
+import os
 
 def cluster_smiles(input_csv, output_csv, cutoff=0.3):
     # Load SMILES
@@ -34,4 +35,8 @@ def cluster_smiles(input_csv, output_csv, cutoff=0.3):
     pd.DataFrame({'SMILES': representatives}).to_csv(output_csv, index=False)
 
 if __name__ == "__main__":
-    cluster_smiles("../lipinski_filtering/lipinski_filtered_smiles.csv", "cluster_representatives.csv")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    INPUT_CSV = os.path.join(script_dir, '..', 'lipinski_filtering', 'lipinski_filtered_smiles.csv')
+    OUTPUT_CSV = os.path.join(script_dir, "cluster_representatives.csv")
+    
+    cluster_smiles(INPUT_CSV, OUTPUT_CSV)

@@ -3,10 +3,10 @@ set -euo pipefail
 
 
 # ============================================
-# DrugBank Download, SMILES Extraction, Lipinski Filtering
+# SMILES Extraction, Lipinski Filtering
 # ============================================
 echo "============================================"
-echo "Downloading DrugBank Open Data ZIP"
+echo "Extracting SMILES from DrugBank"
 python3 all_drugbank_compounds/extract_smiles.py
 echo "Extracted SMILES from DrugBank SDF."
 echo "Running Lipinski filtering"

@@ -34,7 +34,7 @@ The following external tools are required or optional, depending on the workflow
 
 ## Compounds
 
-Compounds were retrieved from DrugBank, filtered for drug-likeness using Lipinski’s Rule of Five, and clustered by chemical similarity (RDKit/Butina) to obtain a diverse, computationally manageable screening set.
+Compounds were retrieved from DrugBank Open Data (version 5.1.13), filtered for drug-likeness using Lipinski’s Rule of Five, and clustered by chemical similarity (RDKit/Butina) to obtain a diverse, computationally manageable screening set.
 
 ## Conformations
 

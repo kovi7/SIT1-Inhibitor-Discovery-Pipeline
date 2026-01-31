@@ -42,7 +42,12 @@ Multiple receptor conformations were considered, including experimentally resolv
 
 ## Pocket Detection
 
-Binding pockets were identified using DoGSite3, fpocket, and P2Rank. Detected pockets were clustered spatially and merged into consensus pockets shared across tools and conformations. For some conformations, the pockets predicted by all tools can be jointly inspected via the files in `pockets/res/*.lnk`, which link the corresponding pocket results for direct comparison. 
+Binding pockets were identified using DoGSite3, fpocket, and P2Rank. Detected pockets were clustered spatially and merged into consensus pockets shared across tools and conformations. For some conformations, the pockets predicted by all tools can be jointly inspected via the following files using PyMOL:
+ - `pockets/res/p2rank/predict_8I91_one_chain/visualizations/8I91_one_chain.pdb_pymol_full.pml`
+ - `pockets/res/p2rank/predict_8WM3_one_chain/visualizations/8WM3_one_chain.pdb_pymol_full.pml`
+ - `pockets/res/p2rank/predict_SIT1_Model_OO/visualizations/SIT1_Model_OO.pdb_pymol_full.pml`
+
+The spheres are shown using the files `pockets/res/dogsite3/show_spheres.py`, `pockets/res/fpocket/show_spheres.py` and `pockets/res/p2rank/show_spheres.py`. To set a different color for each pocket, set `COLOR = None` in these three files. 
 
 ## Docking
 

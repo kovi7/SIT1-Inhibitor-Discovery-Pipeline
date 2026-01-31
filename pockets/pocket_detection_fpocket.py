@@ -1,7 +1,4 @@
-# pip install biopython pandas7
-# sudo apt install fpocket
-
-
+# REQUIRES sudo apt install fpocket
 import os
 import subprocess
 import pandas as pd

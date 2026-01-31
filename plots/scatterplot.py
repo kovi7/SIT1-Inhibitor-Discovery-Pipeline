@@ -46,7 +46,8 @@ keep = [
 
 fig, ax = plt.subplots()
 
-if False:
+SAME_COLOR = False
+if SAME_COLOR:  # color all points the same
     sc = ax.scatter(
         df["vina_score_19"],
         df["vina_score_20"],
@@ -64,7 +65,7 @@ if False:
             f'vina_score_19={row["vina_score_19"]:.3f}, '
             f'vina_score_20={row["vina_score_20"]:.3f}'
         )
-else:
+else:  # color our 10 best ligands red
     mask = df["ligand"].isin(keep)
 
     # alle Punkte (schwarz, nicht relevant)

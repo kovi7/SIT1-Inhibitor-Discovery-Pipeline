@@ -42,6 +42,7 @@ fig, ax = joypy.joyplot(
     figsize=(18, 4)
 )
 
+# add some outliners on the left to show the best ligands we identified
 for g, a in zip(sorted(list(df["pocket_name"].unique())), ax):
     vals = df.loc[df["pocket_name"] == g, "vina_score"]
     out = list(vals[vals < vals.quantile(0.0004)])
